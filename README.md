@@ -40,8 +40,8 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 | Feature | Description |
 | :--- | :--- |
-| **NLP Entity Extraction** | 230 Oil India domain terms — equipment, hazards, locations, Hindi-mixed reports |
-| **ML Classification** | TF-IDF + Logistic Regression — 97.4% accuracy on unseen test data |
+| **NLP Entity Extraction** | 230 Oil India domain terms - equipment, hazards, locations, Hindi-mixed reports |
+| **ML Classification** | TF-IDF + Logistic Regression - 97.4% accuracy on unseen test data |
 | **Temporal Knowledge Graph** | NetworkX graph linking incidents, equipment, locations over time |
 | **14-Factor Risk Engine** | Frequency, recency, severity trend, SIF pathway, cross-equipment correlation, time decay |
 | **9 AI Engine Modules** | Predictions, Anomalies, GNN, Fatigue, RAG, Explainability, Alerts, ML Metrics, vs Manual |
@@ -63,7 +63,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 | :--- | :--- |
 | **Dataset** | 190 reports (5 styles: clean, messy, Hindi-mixed, escalation, edge cases) |
 | **Classification Accuracy**| 97.4% on held-out test set (80/20 stratified split) |
-| **Cross-Validation** | 98.9% ± 1.3% (5-fold) |
+| **Cross-Validation** | 98.9% +/- 1.3% (5-fold) |
 | **NLP Vocabulary** | 230 Oil India domain terms |
 | **Classes** | 7 merged categories (Fall/Slip, Chemical/Gas, Electrical, Thermal, etc.) |
 
@@ -80,7 +80,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ## Architecture
 
-`mermaid
+```mermaid
 graph TD
     A[Report Text] -->|Ingested| B(1. NLP Engine)
     B -->|Entity extraction, Embeddings| C(2. ML Classifier)
@@ -91,7 +91,7 @@ graph TD
     
     classDef engine fill:#003366,stroke:#ffffff,stroke-width:2px,color:#ffffff;
     class B,C,D,E,F,G engine;
-`
+```
 
 ---
 
@@ -100,51 +100,59 @@ graph TD
 ### What You Need First
 | Tool | Version | How to Check | How to Install |
 | :--- | :--- | :--- | :--- |
-| **Python** | 3.9 or higher | Open terminal, type python --version | python.org/downloads |
-| **Node.js** | 18 or higher | Open terminal, type 
-ode --version | nodejs.org |
-| **Git** | Any version | Open terminal, type git --version | git-scm.com |
-| **pip** | Comes with Python | Open terminal, type pip --version | Included with Python |
+| **Python** | 3.9 or higher | Open terminal, type `python --version` | python.org/downloads |
+| **Node.js** | 18 or higher | Open terminal, type `node --version` | nodejs.org |
+| **Git** | Any version | Open terminal, type `git --version` | git-scm.com |
+| **pip** | Comes with Python | Open terminal, type `pip --version` | Included with Python |
 
 *(Windows users: During Python installation, check the box that says "Add Python to PATH" - this is critical!)*
 
 ### Step 1 - Clone the Project
-Open a terminal (Command Prompt, PowerShell, or Terminal) and run:
-`ash
+Open a terminal (Command Prompt, PowerShell, or Git Bash) and run:
+```bash
 git clone https://github.com/peeyush521/Sih-oil7.git
 cd Sih-oil7
-`
+```
 
 ### Step 2 - Install Python Packages
-`ash
+```bash
 pip install -r requirements.txt
-`
-*(If pip doesn't work, try pip3 install -r requirements.txt or python -m pip install -r requirements.txt)*
+```
+*(If pip doesn't work, try `pip3 install -r requirements.txt` or `python -m pip install -r requirements.txt`)*
 
 ### Step 3 - Download the spaCy Language Model
-`ash
+```bash
 python -m spacy download en_core_web_sm
-`
+```
 
 ### Step 4 - Set the Gemini API Key (Optional but Recommended)
 The system works WITHOUT an API key using template-based fallback explanations, but for the chatbot and deep AI reasoning, set your API key:
-* **Windows PowerShell**: $env:GEMINI_API_KEY="your_api_key_here"
-* **Windows Command Prompt**: set GEMINI_API_KEY=your_api_key_here
-* **Mac/Linux**: export GEMINI_API_KEY=your_api_key_here
+* **Windows PowerShell**:
+  ```powershell
+  $env:GEMINI_API_KEY="your_api_key_here"
+  ```
+* **Windows Command Prompt**:
+  ```cmd
+  set GEMINI_API_KEY=your_api_key_here
+  ```
+* **Mac/Linux**:
+  ```bash
+  export GEMINI_API_KEY="your_api_key_here"
+  ```
 
 ### Step 5 - Build the Frontend
-`ash
+```bash
 cd frontend
 npm install
 npm run build
 cd ..
-`
+```
 
 ### Step 6 - Start the Backend Server
-`ash
+```bash
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
-`
-Wait until you see INFO: Uvicorn running on http://127.0.0.1:8000. Keep this terminal window open!
+```
+Wait until you see `INFO: Uvicorn running on http://127.0.0.1:8000`. Keep this terminal window open!
 
 ### Step 7 - Open in Your Browser
 Navigate to http://127.0.0.1:8000
@@ -153,19 +161,19 @@ Navigate to http://127.0.0.1:8000
 
 ## Docker Deployment (Alternative)
 Build and start both backend and frontend:
-`ash
+```bash
 docker-compose up --build
-`
+```
 Or run just the backend:
-`ash
+```bash
 docker build -t safeguard-ai .
 docker run -p 8000:8000 --env-file .env safeguard-ai
-`
+```
 
 ---
 
 ## Project Structure
-`	ext
+```text
 Sih-oil7/
 +-- main.py                   # FastAPI backend (all endpoints)
 +-- nlp_engine.py             # spaCy NER + SentenceTransformers
@@ -190,7 +198,7 @@ Sih-oil7/
 ¦   +-- vite.config.js        # Vite configuration
 +-- sif-auth/                 # Spring Boot auth service (Java)
     +-- src/main/java/        # JWT, RBAC, Audit
-`
+```
 
 ---
 
@@ -198,20 +206,20 @@ Sih-oil7/
 
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| /api/health | GET | System health check (reports count, Gemini status) |
-| /api/process_next | POST | Process next report from dataset |
-| /api/submit_report | POST | Analyze a custom safety report |
-| /api/upload_report | POST | Upload PDF/Excel/CSV/TXT file |
-| /api/state | GET | All processed reports + current state |
-| /api/graph_data | GET | Knowledge graph nodes + edges (Cytoscape format) |
-| /api/analytics | GET | Location distribution, equipment frequency, hazard types |
-| /api/benchmark | GET | ML metrics: accuracy, CV scores, per-class F1 |
-| /api/chat | POST | Chatbot: ask questions about safety data |
-| /api/duplicates | GET | Detect similar/duplicate reports |
-| /api/alerts | GET | All alerts with severity, equipment, SIF pathway |
-| /api/alerts/{id}/acknowledge| POST | Acknowledge an alert |
-| /api/translate | POST | Translate Hindi/Hinglish to English (Gemini AI) |
-| /api/export/pdf | GET | Export PDF safety report |
+| `/api/health` | GET | System health check (reports count, Gemini status) |
+| `/api/process_next` | POST | Process next report from dataset |
+| `/api/submit_report` | POST | Analyze a custom safety report |
+| `/api/upload_report` | POST | Upload PDF/Excel/CSV/TXT file |
+| `/api/state` | GET | All processed reports + current state |
+| `/api/graph_data` | GET | Knowledge graph nodes + edges (Cytoscape format) |
+| `/api/analytics` | GET | Location distribution, equipment frequency, hazard types |
+| `/api/benchmark` | GET | ML metrics: accuracy, CV scores, per-class F1 |
+| `/api/chat` | POST | Chatbot: ask questions about safety data |
+| `/api/duplicates` | GET | Detect similar/duplicate reports |
+| `/api/alerts` | GET | All alerts with severity, equipment, SIF pathway |
+| `/api/alerts/{id}/acknowledge`| POST | Acknowledge an alert |
+| `/api/translate` | POST | Translate Hindi/Hinglish to English (Gemini AI) |
+| `/api/export/pdf` | GET | Export PDF safety report |
 
 ---
 
@@ -240,15 +248,15 @@ The system ships with 190 industrial safety reports covering Oil India's Duliaja
 ## For Judges
 **"Is this real AI or just if-else rules?"**
 Five distinct AI layers:
-1. **spaCy NER** — Pre-trained transformer extracts entities from free text (230 domain terms).
-2. **Sentence Transformers** — Converts reports to 384-dim vectors for semantic similarity.
-3. **Scikit-Learn Classifier** — TF-IDF + Logistic Regression trained on 190 reports.
-4. **14-Factor Risk Engine** — Composite scoring based on safety science research, time decay, and cross-equipment correlation.
-5. **Google Gemini** — Generates natural language explanations, translations, and chatbot responses.
+1. **spaCy NER** - Pre-trained transformer extracts entities from free text (230 domain terms).
+2. **Sentence Transformers** - Converts reports to 384-dim vectors for semantic similarity.
+3. **Scikit-Learn Classifier** - TF-IDF + Logistic Regression trained on 190 reports.
+4. **14-Factor Risk Engine** - Composite scoring based on safety science research, time decay, and cross-equipment correlation.
+5. **Google Gemini** - Generates natural language explanations, translations, and chatbot responses.
 
 **"How does it handle unseen data?"**
 * 80/20 stratified train/test split.
-* 5-fold cross-validation: 98.9% ± 1.3%.
+* 5-fold cross-validation: 98.9% +/- 1.3%.
 * Handles Hindi-mixed, abbreviated, and messy field notes natively.
 
 **"What's the business impact?"**
@@ -262,20 +270,19 @@ Five distinct AI layers:
 
 | Issue | Fix |
 | :--- | :--- |
-| ModuleNotFoundError: spacy | Run pip install -r requirements.txt |
-| Can't find model en_core_web_sm | Run python -m spacy download en_core_web_sm |
-| Frontend shows "Frontend not built yet" | Run cd frontend && npm install && npm run build |
-| Chatbot says "Gemini API not configured" | Set GEMINI_API_KEY environment variable |
-| Port 8000 already in use | Kill the process running on port 8000 (e.g., 
-etstat -ano) |
+| `ModuleNotFoundError: spacy` | Run `pip install -r requirements.txt` |
+| Can't find model `en_core_web_sm` | Run `python -m spacy download en_core_web_sm` |
+| Frontend shows "Frontend not built yet" | Run `cd frontend && npm install && npm run build` |
+| Chatbot says "Gemini API not configured" | Set `GEMINI_API_KEY` environment variable |
+| Port 8000 already in use | Kill the process running on port 8000 (e.g., `netstat -ano`) |
 
 ---
 
 ## Deploy to Render (Free Hosting)
 1. Push your code to GitHub.
-2. Go to render.com ? Sign up (free) ? New Web Service.
-3. Connect your GitHub repo. Render auto-detects ender.yaml.
-4. Add GEMINI_API_KEY to the Environment tab.
+2. Go to render.com -> Sign up (free) -> New Web Service.
+3. Connect your GitHub repo. Render auto-detects `render.yaml`.
+4. Add `GEMINI_API_KEY` to the Environment tab.
 5. Click Deploy!
 
 ---
