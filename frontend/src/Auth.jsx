@@ -7,13 +7,7 @@ export default function Auth({ onAuth }) {
   const [role, setRole] = useState('worker')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [activeStat, setActiveStat] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => setActiveStat(prev => (prev + 1) % 4), 3000)
-    return () => clearInterval(interval)
-  }, [])
-
+  
   const handleAuth = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -37,13 +31,7 @@ export default function Auth({ onAuth }) {
     setLoading(false)
   }
 
-  const stats = [
-    { label: 'Reports Analyzed', value: '190+', icon: '\u{1F4CA}', color: 'var(--primary)' },
-    { label: 'Classification Accuracy', value: '97.4%', icon: '\u{1F3AF}', color: 'var(--safe)' },
-    { label: 'NLP Domain Terms', value: '230', icon: '\u{1F9E0}', color: 'var(--warning)' },
-    { label: 'Facility Locations', value: '25', icon: '\u{1F4CD}', color: '#a78bfa' },
-  ]
-
+  
   const inputStyle = {
     width: '100%', padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border)',
     background: 'rgba(0,0,0,0.3)', color: 'var(--text-main)', fontSize: '0.9rem',
@@ -60,19 +48,9 @@ export default function Auth({ onAuth }) {
       }}>
         <div style={{ position: 'absolute', top: '-20%', left: '-10%', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(24,198,217,0.08), transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: '-20%', right: '-10%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(239,68,68,0.05), transparent 70%)', pointerEvents: 'none' }} />
-        <div style={{ fontSize: 64, marginBottom: 16, filter: 'drop-shadow(0 0 20px rgba(24,198,217,0.3))' }}>{'\u{1F6E1}\uFE0F'}</div>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 8 }}>SAFEGUARD AI</h1>
+        <div style={{ marginBottom: 16 }}><img src="/logo.png" alt="logo" style={{ width: 80, height: 80, objectFit: "contain" }} /></div>
+        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 8 }}>PetroSentinel AI</h1>
         <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', marginBottom: 40, textAlign: 'center', maxWidth: 400, lineHeight: 1.6 }}>Protecting Oil India's workers before accidents happen</p>
-        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '24px 32px', width: '100%', maxWidth: 360, textAlign: 'center' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>{stats[activeStat].icon}</div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: stats[activeStat].color, transition: 'color 0.5s ease' }}>{stats[activeStat].value}</div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>{stats[activeStat].label}</div>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
-            {stats.map((_, i) => (
-              <div key={i} style={{ width: 8, height: 8, borderRadius: 4, background: i === activeStat ? 'var(--primary)' : 'var(--border)', transition: 'all 0.3s ease' }} />
-            ))}
-          </div>
-        </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 32, flexWrap: 'wrap', justifyContent: 'center' }}>
           {['NLP Extraction', 'Risk Scoring', 'Knowledge Graph', 'AI Chatbot'].map(f => (
             <span key={f} style={{ padding: '6px 14px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 600, background: 'rgba(24,198,217,0.1)', border: '1px solid rgba(24,198,217,0.3)', color: 'var(--primary)' }}>{f}</span>

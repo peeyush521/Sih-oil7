@@ -53,53 +53,53 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     
     styles.add(ParagraphStyle(
         name='OILHeader', parent=styles['Normal'],
-        fontSize=16, fontName='Helvetica-Bold', textColor=NAVY,
+        fontSize=16, fontName='Times-Bold', textColor=colors.black,
         spaceAfter=2, alignment=TA_CENTER, leading=20
     ))
     styles.add(ParagraphStyle(
         name='OILSubHeader', parent=styles['Normal'],
-        fontSize=10, fontName='Helvetica', textColor=STEEL,
+        fontSize=10, fontName='Times-Roman', textColor=colors.black,
         spaceAfter=4, alignment=TA_CENTER
     ))
     styles.add(ParagraphStyle(
         name='SectionTitle', parent=styles['Heading2'],
-        fontSize=12, fontName='Helvetica-Bold', textColor=DARK_BLUE,
+        fontSize=12, fontName='Times-Bold', textColor=colors.black,
         spaceBefore=16, spaceAfter=8, borderPadding=(0, 0, 2, 0),
         leading=16
     ))
     styles.add(ParagraphStyle(
         name='SubSection', parent=styles['Heading3'],
-        fontSize=10, fontName='Helvetica-Bold', textColor=STEEL,
+        fontSize=10, fontName='Times-Bold', textColor=colors.black,
         spaceBefore=10, spaceAfter=6
     ))
     styles.add(ParagraphStyle(
         name='OILBody', parent=styles['Normal'],
-        fontSize=9.5, fontName='Helvetica', textColor=colors.HexColor('#1e293b'),
+        fontSize=9.5, fontName='Times-Roman', textColor=colors.black,
         leading=14, spaceAfter=6, alignment=TA_JUSTIFY
     ))
     styles.add(ParagraphStyle(
         name='BodySmall', parent=styles['Normal'],
-        fontSize=8.5, fontName='Helvetica', textColor=STEEL,
+        fontSize=8.5, fontName='Times-Roman', textColor=colors.black,
         leading=12, spaceAfter=4
     ))
     styles.add(ParagraphStyle(
         name='AlertText', parent=styles['Normal'],
-        fontSize=10, fontName='Helvetica-Bold', textColor=RED_ALERT,
+        fontSize=10, fontName='Times-Bold', textColor=colors.black,
         leading=14, spaceAfter=6
     ))
     styles.add(ParagraphStyle(
         name='RefText', parent=styles['Normal'],
-        fontSize=8, fontName='Helvetica', textColor=STEEL,
+        fontSize=8, fontName='Times-Roman', textColor=colors.black,
         leading=10, spaceAfter=3
     ))
     styles.add(ParagraphStyle(
         name='StampText', parent=styles['Normal'],
-        fontSize=8, fontName='Helvetica-Bold', textColor=RED_ALERT,
+        fontSize=8, fontName='Times-Bold', textColor=colors.black,
         alignment=TA_CENTER, spaceAfter=4
     ))
     styles.add(ParagraphStyle(
         name='FooterStyle', parent=styles['Normal'],
-        fontSize=7.5, fontName='Helvetica', textColor=STEEL,
+        fontSize=7.5, fontName='Times-Roman', textColor=colors.black,
         alignment=TA_CENTER
     ))
 
@@ -112,7 +112,7 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     # ── Official Letterhead ──
     letterhead_data = [
         [Paragraph(
-            '<font color="#1a2332"><b>OIL INDIA LIMITED</b></font>',
+            '<b>OIL INDIA LIMITED</b>',
             styles['OILHeader']
         )],
         [Paragraph(
@@ -147,10 +147,10 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     ]
     title_table = Table(title_block, colWidths=[95, 130, 95, 130])
     title_table.setStyle(TableStyle([
-        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
-        ('FONTNAME', (2, 0), (2, -1), 'Helvetica-Bold'),
+        ('FONTNAME', (0, 0), (0, -1), 'Times-Bold'),
+        ('FONTNAME', (2, 0), (2, -1), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
-        ('TEXTCOLOR', (0, 0), (-1, -1), STEEL),
+        ('TEXTCOLOR', (0, 0), (-1, -1), colors.black),
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
         ('TOPPADDING', (0, 0), (-1, -1), 4),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
@@ -162,7 +162,7 @@ def generate_pdf_report(all_processed_reports: list) -> str:
 
     # ── Report Title ──
     elements.append(Paragraph(
-        '<font color="#1e3a5f"><b>SIF Precursor Incident Analysis Report</b></font>',
+        '<b>SIF Precursor Incident Analysis Report</b>',
         ParagraphStyle('ReportTitle', parent=styles['OILHeader'], fontSize=14, spaceAfter=4)
     ))
     elements.append(Paragraph(
@@ -198,10 +198,10 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     elements.append(Paragraph(summary_text, styles['OILBody']))
     
     findings_text = (
-        f"Of the <b>{total}</b> reports analyzed, <b><font color='#dc2626'>{len(precursors)}</font></b> "
+        f"Of the <b>{total}</b> reports analyzed, <b>{len(precursors)}</b> "
         f"({len(precursors)/max(total,1)*100:.0f}%) were identified as SIF precursors requiring immediate "
         f"attention. The maximum risk score recorded was <b>{max_score}/100</b>, with "
-        f"<b><font color='#d97706'>{escalating}</font></b> reports showing an escalating trajectory pattern."
+        f"<b>{escalating}</b> reports showing an escalating trajectory pattern."
     )
     elements.append(Paragraph(findings_text, styles['OILBody']))
     
@@ -222,10 +222,10 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     ]
     stats_table = Table(stats_data, colWidths=[130, 110, 130])
     stats_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), NAVY),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTNAME', (0, 1), (0, -1), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
+        ('FONTNAME', (0, 1), (0, -1), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, LIGHT_GRAY]),
@@ -259,7 +259,7 @@ def generate_pdf_report(all_processed_reports: list) -> str:
             
             # Alert header with severity coloring
             alert_header = (
-                f'<font color="#dc2626"><b>ALERT #{idx} — {r.get("id", "N/A")}</b></font>'
+                f'<b>ALERT #{idx} — {r.get("id", "N/A")}</b>'
                 f'&nbsp;&nbsp;|&nbsp;&nbsp;Risk: <b>{rd["score"]}/100</b>'
                 f'&nbsp;&nbsp;|&nbsp;&nbsp;Trajectory: <b>{rd["trajectory"]}</b>'
                 f'&nbsp;&nbsp;|&nbsp;&nbsp;SIF: <b>{rd.get("sif_category", "None")}</b>'
@@ -269,7 +269,7 @@ def generate_pdf_report(all_processed_reports: list) -> str:
             # Report details
             elements.append(Paragraph(
                 f'<i>"{r.get("text", "")}"</i>', 
-                ParagraphStyle('Quote', parent=styles['BodySmall'], leftIndent=12, textColor=STEEL)
+                ParagraphStyle('Quote', parent=styles['BodySmall'], leftIndent=12, textColor=colors.black)
             ))
             elements.append(Paragraph(
                 f'Equipment: <b>{eq}</b> | Location: <b>{loc}</b> | Hazards: <b>{haz}</b>',
@@ -314,10 +314,10 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     ]
     method_table = Table(method_data, colWidths=[100, 140, 160])
     method_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), NAVY),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTNAME', (0, 1), (0, -1), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
+        ('FONTNAME', (0, 1), (0, -1), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, LIGHT_GRAY]),
         ('GRID', (0, 0), (-1, -1), 0.5, BORDER_GRAY),
@@ -341,8 +341,8 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     
     dist_text = (
         f"The {total} reports were distributed across four risk categories: "
-        f"<b><font color='#dc2626'>CRITICAL (>=70): {len(critical)}</font></b>, "
-        f"<b><font color='#d97706'>ELEVATED (40-69): {len(high)}</font></b>, "
+        f"<b>CRITICAL (>=70): {len(critical)}</b>, "
+        f"<b>ELEVATED (40-69): {len(high)}</b>, "
         f"<b>MODERATE (20-39): {len(moderate)}</b>, "
         f"<b>LOW (&lt;20): {len(low)}</b>."
     )
@@ -364,9 +364,9 @@ def generate_pdf_report(all_processed_reports: list) -> str:
         ])
     top_table = Table(top_data, colWidths=[30, 75, 55, 70, 80, 100])
     top_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), DARK_BLUE),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, LIGHT_GRAY]),
         ('GRID', (0, 0), (-1, -1), 0.5, BORDER_GRAY),
@@ -379,8 +379,8 @@ def generate_pdf_report(all_processed_reports: list) -> str:
         if r["risk_data"]["score"] >= 70:
             top_table.setStyle(TableStyle([
                 ('BACKGROUND', (2, i), (2, i), WATERMARK_RED),
-                ('TEXTCOLOR', (2, i), (2, i), RED_ALERT),
-                ('FONTNAME', (2, i), (2, i), 'Helvetica-Bold'),
+                ('TEXTCOLOR', (2, i), (2, i), colors.black),
+                ('FONTNAME', (2, i), (2, i), 'Times-Bold'),
             ]))
     elements.append(top_table)
     elements.append(Spacer(1, 16))
@@ -408,9 +408,9 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     
     log_table = Table(log_data, colWidths=[22, 72, 55, 30, 30, 45, 80, 80])
     log_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), NAVY),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 7),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, LIGHT_GRAY]),
         ('GRID', (0, 0), (-1, -1), 0.3, BORDER_GRAY),
@@ -424,14 +424,14 @@ def generate_pdf_report(all_processed_reports: list) -> str:
         score = r["risk_data"]["score"]
         if score >= 70:
             log_table.setStyle(TableStyle([
-                ('BACKGROUND', (0, i), (-1, i), WATERMARK_RED),
-                ('TEXTCOLOR', (3, i), (3, i), RED_ALERT),
-                ('FONTNAME', (3, i), (4, i), 'Helvetica-Bold'),
+                ('BACKGROUND', (0, i), (-1, i), colors.white),
+                ('TEXTCOLOR', (3, i), (3, i), colors.black),
+                ('FONTNAME', (3, i), (4, i), 'Times-Bold'),
             ]))
         elif score >= 40:
             log_table.setStyle(TableStyle([
-                ('BACKGROUND', (0, i), (-1, i), colors.HexColor('#fffbeb')),
-                ('TEXTCOLOR', (3, i), (3, i), AMBER),
+                ('BACKGROUND', (0, i), (-1, i), colors.white),
+                ('TEXTCOLOR', (3, i), (3, i), colors.black),
             ]))
     elements.append(log_table)
     elements.append(Spacer(1, 20))
@@ -460,10 +460,10 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     reg_data.extend(reg_rows)
     reg_table = Table(reg_data, colWidths=[85, 100, 100, 125])
     reg_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), DARK_BLUE),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTNAME', (0, 1), (0, -1), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
+        ('FONTNAME', (0, 1), (0, -1), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, LIGHT_GRAY]),
         ('GRID', (0, 0), (-1, -1), 0.5, BORDER_GRAY),
@@ -505,7 +505,7 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     for period, color, items in recommendations:
         color_hex = '#%02x%02x%02x' % (int(color.red*255), int(color.green*255), int(color.blue*255))
         elements.append(Paragraph(
-            f'<font color="{color_hex}"><b>{period}</b></font>',
+            f'<b>{period}</b>',
             styles['SubSection']
         ))
         for item in items:
@@ -528,9 +528,9 @@ def generate_pdf_report(all_processed_reports: list) -> str:
     ]
     signoff_table = Table(signoff_data, colWidths=[140, 140, 140])
     signoff_table.setStyle(TableStyle([
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Times-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 8),
-        ('TEXTCOLOR', (0, 0), (-1, -1), STEEL),
+        ('TEXTCOLOR', (0, 0), (-1, -1), colors.black),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
         ('TOPPADDING', (0, 0), (-1, -1), 6),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 6),

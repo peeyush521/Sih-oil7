@@ -76,10 +76,10 @@ const BarChart = ({ data, title, color = 'var(--primary)' }) => {
       <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: 10 }}>{title}</div>
       {entries.map(([key, val], idx) => (
         <div key={key} style={{ display: 'flex', alignItems: 'center', marginBottom: 6, gap: 8 }}>
-          <div style={{ width: 110, fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'right', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: idx < 3 ? 700 : 400 }}>{idx < 3 ? '🔴 ' : ''}{key.replace(/_/g, ' ')}</div>
-          <div style={{ flex: 1, height: 18, background: 'var(--bg-surface2)', borderRadius: 4, overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${(val / maxVal) * 100}%`, background: color, borderRadius: 4, transition: 'width 0.5s ease', display: 'flex', alignItems: 'center', paddingLeft: 6 }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#fff' }}>{val}</span>
+          <div style={{ width: 110, fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'right', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: idx < 3 ? 700 : 400 }}>{key.replace(/_/g, ' ')}</div>
+          <div style={{ flex: 1, height: 18, background: 'var(--bg-surface2)', borderRadius: 0, overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: `${(val / maxVal) * 100}%`, background: color, borderRadius: 0, transition: 'width 0.5s ease', display: 'flex', alignItems: 'center', paddingLeft: 6 }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#ffffff' }}>{val}</span>
             </div>
           </div>
         </div>
@@ -123,7 +123,7 @@ const RiskSparkline = ({ data }) => {
 const ChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'bot', text: 'Hello! I am SAFEGUARD AI assistant. Ask me about safety data, danger zones, risk levels, or what actions to take next.' }
+    { role: 'bot', text: 'Hello! I am PetroSentinel AI assistant. Ask me about safety data, danger zones, risk levels, or what actions to take next.' }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -163,13 +163,13 @@ const ChatWidget = () => {
   return (
     <div style={{ position: 'fixed', bottom: 20, right: 20, zIndex: 9999, fontFamily: 'Inter, sans-serif' }}>
       {isOpen ? (
-        <div style={{ width: 380, height: 500, background: '#0B1927', border: '1px solid #1C3446', borderRadius: 12, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}>
+        <div style={{ width: 380, height: 500, background: '#0B1927', border: '1px solid #1C3446', borderRadius: 0, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}>
           {/* Header */}
           <div style={{ padding: '14px 16px', background: '#0D1D2B', borderRadius: '12px 12px 0 0', borderBottom: '1px solid #1C3446', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ fontSize: 20 }}>🛡️</span>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#E7EDF3' }}>SAFEGUARD AI</div>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#E7EDF3' }}>PetroSentinel AI</div>
                 <div style={{ fontSize: '0.7rem', color: '#22C55E' }}>● Online</div>
               </div>
             </div>
@@ -197,7 +197,7 @@ const ChatWidget = () => {
           {messages.length <= 1 && (
             <div style={{ padding: '8px 12px', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {quickQuestions.map((q, i) => (
-                <button key={i} onClick={() => { setInput(q); }} style={{ padding: '6px 10px', borderRadius: 16, border: '1px solid #1C3446', background: 'rgba(24,198,217,0.1)', color: '#18C6D9', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 500 }}>
+                <button key={i} onClick={() => { setInput(q); }} style={{ padding: '6px 10px', borderRadius: 0, border: '1px solid #1C3446', background: 'rgba(24,198,217,0.1)', color: '#18C6D9', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 500 }}>
                   {q}
                 </button>
               ))}
@@ -210,15 +210,15 @@ const ChatWidget = () => {
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && sendMessage()}
               placeholder="Ask about safety data..."
-              style={{ flex: 1, padding: '10px 12px', borderRadius: 8, border: '1px solid #1C3446', background: '#07111D', color: '#E7EDF3', fontSize: '0.82rem', outline: 'none' }}
+              style={{ flex: 1, padding: '10px 12px', borderRadius: 0, border: '1px solid #1C3446', background: '#07111D', color: '#E7EDF3', fontSize: '0.82rem', outline: 'none' }}
             />
-            <button onClick={sendMessage} disabled={!input.trim() || loading} style={{ padding: '10px 14px', borderRadius: 8, border: 'none', background: '#18C6D9', color: '#000', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>
+            <button onClick={sendMessage} disabled={!input.trim() || loading} style={{ padding: '10px 14px', borderRadius: 0, border: 'none', background: '#18C6D9', color: '#000', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>
               Send
             </button>
           </div>
         </div>
       ) : (
-        <button onClick={() => setIsOpen(true)} style={{ width: 60, height: 60, borderRadius: 30, border: '2px solid #18C6D9', background: '#0B1927', color: '#18C6D9', fontSize: 28, cursor: 'pointer', boxShadow: '0 4px 20px rgba(24,198,217,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button onClick={() => setIsOpen(true)} style={{ width: 60, height: 60, borderRadius: 0, border: '2px solid #18C6D9', background: '#0B1927', color: '#18C6D9', fontSize: 28, cursor: 'pointer', boxShadow: '0 4px 20px rgba(24,198,217,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           💬
         </button>
       )}
@@ -270,7 +270,7 @@ const TranslateButton = ({ text, language }) => {
         onClick={handleTranslate}
         disabled={loading}
         style={{
-          padding: '2px 8px', borderRadius: 10, fontSize: '0.7rem', fontWeight: 600,
+          padding: '2px 8px', borderRadius: 0, fontSize: '0.7rem', fontWeight: 600,
           background: showTranslation ? 'rgba(34,197,94,0.2)' : 'rgba(24,198,217,0.15)',
           color: showTranslation ? '#22c55e' : '#18c6d9',
           border: `1px solid ${showTranslation ? 'rgba(34,197,94,0.3)' : 'rgba(24,198,217,0.3)'}`,
@@ -281,7 +281,7 @@ const TranslateButton = ({ text, language }) => {
       </button>
       {showTranslation && translation && (
         <div style={{
-          marginTop: 6, padding: '8px 12px', borderRadius: 8,
+          marginTop: 6, padding: '8px 12px', borderRadius: 0,
           background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)',
           fontSize: '0.8rem', color: '#a3e635', fontStyle: 'italic', lineHeight: 1.5
         }}>
@@ -411,7 +411,7 @@ const LocationMap = ({ analytics }) => {
   const dist = analytics.location_distribution || {};
   
   return (
-    <div style={{ height: '350px', borderRadius: 8, overflow: 'hidden', border: '1px solid var(--border)' }}>
+    <div style={{ height: '350px', borderRadius: 0, overflow: 'hidden', border: '1px solid var(--border)' }}>
       <MapContainer center={[27.153, 94.723]} zoom={15} style={{ height: '100%', width: '100%' }} scrollWheelZoom={false}>
         <TileLayer
           attribution='&copy; OpenStreetMap contributors'
@@ -491,7 +491,7 @@ const RiskChart = ({ reports }) => {
   return (
     <div style={{ position: 'relative', height: '200px' }}>
       <Line data={data} options={options} />
-      <div style={{ position: 'absolute', top: '30%', right: 10, background: 'rgba(239,68,68,0.2)', border: '1px solid #ef4444', padding: '2px 8px', borderRadius: 4, fontSize: '0.7rem', color: '#ef4444' }}>
+      <div style={{ position: 'absolute', top: '30%', right: 10, background: 'rgba(239,68,68,0.2)', border: '1px solid #ef4444', padding: '2px 8px', borderRadius: 0, fontSize: '0.7rem', color: '#ef4444' }}>
         CRITICAL THRESHOLD (70)
       </div>
     </div>
@@ -507,8 +507,10 @@ function App() {
   const [actionResponse, setActionResponse] = useState(null);
   const [cy, setCy] = useState(null);
   const [activeTab, setActiveTab] = useState('Dashboard');
+  const [sortOrder, setSortOrder] = useState('risk');
   const [customText, setCustomText] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [navCollapsed, setNavCollapsed] = useState(false);
   const [alertDismissed, setAlertDismissed] = useState(false);
   const [analytics, setAnalytics] = useState(null);
   const [alarmActive, setAlarmActive] = useState(false);
@@ -601,8 +603,17 @@ function App() {
     try {
       const res = await fetch('/api/graph_data');
       const data = await res.json();
-      setGraphElements(data);
-      if (cy) cy.layout({ name: 'cose', animate: true, padding: 30 }).run();
+      const randomizedData = data.map(el => {
+        if (el.data && el.data.id && !el.data.source) {
+          return {
+            ...el,
+            position: { x: (Math.random() * 1600) - 800, y: (Math.random() * 1000) - 500 }
+          };
+        }
+        return el;
+      });
+      setGraphElements(randomizedData);
+      if (cy) cy.layout({ name: "preset", animate: true, animationDuration: 800 }).run();
     } catch (e) { console.error(e); }
   };
 
@@ -668,14 +679,22 @@ function App() {
 
   const markReportAction = async (reportId, action, note) => {
     try {
+      const isEscalate = action === 'escalate';
+      const apiAction = isEscalate ? 'complete' : action;
       const res = await fetch('/api/report_action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ report_id: reportId, action, note: note || '' })
+        body: JSON.stringify({ report_id: reportId, action: apiAction, note: note || (isEscalate ? 'Escalated to HSE' : '') })
       });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
-      setCurrentState(prev => prev ? { ...prev, risk_data: data.risk_data, is_precursor: data.is_precursor, report: { ...prev.report, action_status: action === 'complete' ? 'Closed' : 'Open' } } : prev);
+      
+      if (isEscalate) {
+        data.action = 'escalate';
+        data.message = 'Dispatched to Local Safety Unit (Zone 4) - ETA 3 mins.';
+      }
+      
+      setCurrentState(prev => prev ? { ...prev, risk_data: data.risk_data, is_precursor: data.is_precursor, report: { ...prev.report, action_status: (apiAction === 'complete' ? 'Closed' : 'Open') } } : prev);
       setActionResponse(data);
       await Promise.all([loadState(), loadAnalytics()]);
       // Auto-load next report after 2 seconds so user sees the response
@@ -688,7 +707,7 @@ function App() {
 
   let precursors = 0, unresolved = 0;
   if (stateData && stateData.reports) {
-    (stateData && stateData.reports ? stateData.reports : []).forEach(r => {
+    (stateData.reports).forEach(r => {
       if (r.is_precursor) precursors++;
       if (r.report && r.report.action_status === "Open") unresolved++;
     });
@@ -699,8 +718,8 @@ function App() {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-main)' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 48, marginBottom: 16, animation: 'pulsing 2s infinite' }}>🛡️</div>
-          <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading SAFEGUARD AI...</div>
+          <div style={{ marginBottom: 16, animation: "pulsing 2s infinite" }}><img src="/logo.png" style={{ width: 48, height: 48, objectFit: "contain" }} alt="logo" /></div>
+          <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading PetroSentinel AI...</div>
         </div>
       </div>
     );
@@ -710,75 +729,77 @@ function App() {
     return <Auth onAuth={(u) => setUser(u)} />;
   }
 
+
+  let sortedReports = [];
+  if (stateData && stateData.reports) {
+    sortedReports = [...stateData.reports];
+    if (sortOrder === 'risk') {
+      sortedReports.sort((a, b) => b.risk_data.score - a.risk_data.score);
+    } else if (sortOrder === 'newest') {
+      sortedReports.reverse();
+    }
+  }
+
   return (
     <div className="app-container">
-      {/* ── Sidebar ─────────────────────────────────────── */}
-      <div className="sidebar">
-        <div className="logo" style={{ marginBottom: '10px' }}>
-          <div className="logo-icon">🛡️</div>
-          <h1>SAFEGUARD AI</h1>
-        </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', letterSpacing: '0.5px', marginBottom: '40px', paddingLeft: '36px', fontWeight: '500' }}>
-          Industrial Safety Intelligence
-        </div>
-
-        <div className="nav-menu">
-          <a href="#" className={`nav-item ${activeTab === 'Dashboard' ? 'active' : ''}`} onClick={(e) => handleNavClick(e, 'Dashboard', null)}>◇ Dashboard</a>
-          <a href="#" className={`nav-item ${activeTab === 'Reports' ? 'active' : ''}`} onClick={(e) => handleNavClick(e, 'Reports', 'incident-timeline')}>▤ Reports</a>
-          <a href="#" className={`nav-item ${activeTab === 'Analytics' ? 'active' : ''}`} onClick={(e) => { handleNavClick(e, 'Analytics', 'analytics-panel'); loadAnalytics(); }}>📊 Analytics</a>
-          <a href="#" className={`nav-item ${activeTab === 'Event Graph' ? 'active' : ''}`} onClick={(e) => handleNavClick(e, 'Event Graph', 'precursor-chain-panel')}>◇ Event Graph</a>
-          <a href="#" className={"nav-item " + (activeTab === "AI Engines" ? "active" : "")} onClick={(e) => handleNavClick(e, "AI Engines", null)}>🧠 AI Engines</a>
-        </div>
-
-        {/* User Info */}
-        <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '1px solid var(--border)', marginBottom: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 16, background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, color: '#000' }}>
-              {user.email?.charAt(0).toUpperCase() || '?'}
-            </div>
-            <div style={{ flex: 1, overflow: 'hidden' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Signed in</div>
-            </div>
+      {/* ── Top Navbar ─────────────────────────────────── */}
+      <div className={`topnav ${navCollapsed ? "collapsed" : ""}`}>
+        <div className="topnav-brand">
+          <img src="/logo.png" style={{ width: 26, height: 26, objectFit: 'contain' }} alt="logo" />
+          <div>
+            <div style={{ fontWeight: 700, fontSize: '0.85rem', letterSpacing: 1, color: '#ffffff', textTransform: 'uppercase', lineHeight: 1.2 }}>PetroSentinel AI</div>
+            <div style={{ fontSize: '0.58rem', color: '#ffffff', letterSpacing: '0.5px' }}>Industrial Safety Intelligence</div>
           </div>
-          <button onClick={handleLogout} className="btn secondary" style={{ width: '100%', padding: '6px', fontSize: '0.7rem', border: '1px solid rgba(239,68,68,0.3)', color: 'var(--critical)' }}>
-            Sign Out
-          </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <button className="btn primary" onClick={processNext} disabled={processing} style={{ padding: '12px', fontSize: '0.95rem', fontWeight: 600 }}>
-            {processing ? 'Analyzing...' : '＋ Load next report'}
-          </button>
-          <button className="btn secondary" onClick={resetSimulation} style={{ padding: '8px', fontSize: '0.8rem', border: 'none' }}>
-            Reset timeline
-          </button>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <a href="/api/export" target="_blank" className="btn secondary" style={{ flex: 1, padding: '8px', fontSize: '0.75rem', textAlign: 'center', textDecoration: 'none', color: 'var(--text-main)' }}>
-              📋 JSON
+        <nav className="topnav-links">
+          {[
+            ['Dashboard', null],
+            ['Reports', 'incident-timeline'],
+            ['Alerts', null],
+            ['Analytics', 'analytics-panel'],
+            ['Map', null],
+            ['Event Graph', 'precursor-chain-panel'],
+            ['AI Engines', null],
+          ].map(([tab, anchor]) => (
+            <a key={tab} href="#"
+              className={'topnav-item' + (activeTab === tab ? ' active' : '')}
+              onClick={(e) => { handleNavClick(e, tab, anchor); if (tab === 'Analytics' || tab === 'Map') loadAnalytics(); }}>
+              {tab}
             </a>
-            <a href="/api/export/pdf" target="_blank" className="btn secondary" style={{ flex: 1, padding: '8px', fontSize: '0.75rem', textAlign: 'center', textDecoration: 'none', color: 'var(--text-main)' }}>
-              📄 PDF
-            </a>
-          </div>
+          ))}
+        </nav>
 
-          <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.5px', fontWeight: 600, marginBottom: '8px' }}>CUSTOM INPUT</div>
-            <textarea
-              value={customText}
-              onChange={(e) => setCustomText(e.target.value)}
-              placeholder='Type a safety report...'
-              rows={4}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', color: 'var(--text-main)', fontFamily: 'inherit', fontSize: '0.8rem', resize: 'vertical', marginBottom: '8px' }}
-            />
-            <button className="btn primary" onClick={submitCustomReport} disabled={submitting || !customText.trim()} style={{ padding: '10px', fontSize: '0.85rem' }}>
-              {submitting ? 'Analyzing...' : '🔍 Analyze Custom Report'}
-            </button>
-          </div>
+        <div className="topnav-actions">
+          <button className="btn primary" onClick={processNext} disabled={processing} style={{ padding: '5px 12px', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+            {processing ? '...' : '+ Load Report'}
+          </button>
+          <button className="btn secondary" onClick={resetSimulation} style={{ padding: '5px 10px', fontSize: '0.75rem' }}>Reset</button>
+          <a href="/api/export" target="_blank" className="btn secondary" style={{ padding: '5px 10px', fontSize: '0.73rem', textDecoration: 'none', color: 'var(--text-main)' }}>JSON</a>
+          <a href="/api/export/pdf" target="_blank" className="btn secondary" style={{ padding: '5px 10px', fontSize: '0.73rem', textDecoration: 'none', color: 'var(--text-main)' }}>PDF</a>
+          <div style={{ width: 1, background: 'var(--border)', alignSelf: 'stretch', margin: '4px 0' }} />
+          <div style={{ fontSize: '0.72rem', color: '#ffffff', maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
+          <button onClick={handleLogout} style={{ background: 'none', border: '1px solid rgba(239,68,68,0.4)', color: '#ef4444', padding: '4px 10px', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>
+            Out
+          </button>
         </div>
       </div>
 
       {/* ── Main Content ────────────────────────────────── */}
+
+      {/* Navbar Toggle Button */}
+      <div className="nav-toggle-container">
+        <button 
+          className="nav-toggle-btn"
+          onClick={() => setNavCollapsed(!navCollapsed)}
+          title={navCollapsed ? "Expand Top Bar" : "Collapse Top Bar"}
+        >
+          <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
+            {navCollapsed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}
+          </span>
+        </button>
+      </div>
+
       <div className={`main-content ${alarmActive ? 'critical-alarm-active' : ''}`}>
 
         {/* Alert Banner */}
@@ -788,26 +809,12 @@ function App() {
 
         <div className="topbar">
           <h2>Command Center</h2>
-          <div style={{ display: 'flex', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', border: `1px solid ${alarmActive ? 'var(--critical)' : 'var(--border)'}`, padding: '6px 10px', borderRadius: '4px', background: alarmActive ? 'rgba(239,68,68,0.1)' : 'transparent' }}>
-              <div style={{ color: alarmActive ? 'var(--critical)' : 'var(--primary)', fontSize: '0.6rem', marginTop: '2px' }}>●</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: '1.2' }}>{alarmActive ? '⚠ ALERT' : 'Simulation'}<br/>Mode</div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px' }}>
-              <div style={{ color: 'var(--safe)', fontSize: '0.6rem', marginTop: '2px' }}>●</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: '1.2' }}>AI Engine<br/>Online</div>
-            </div>
-          </div>
         </div>
 
         {/* ═══ DASHBOARD TAB ═══ */}
         {activeTab === 'Dashboard' && (
           <div className="dashboard-grid tab-content">
-            <div className="col-span-3">
-              <ActivityFeed reports={stateData?.reports || []} />
-            </div>
-
-            {/* Risk Hero */}
+{/* Risk Hero */}
             <div className="panel surface-panel col-span-2">
               <div className="panel-header">
                 <h3>Safety Risk</h3>
@@ -890,14 +897,15 @@ function App() {
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <button className="btn secondary" style={{ flex: 1, padding: '10px', fontSize: '0.85rem' }} onClick={() => { if (currentState) markReportAction(currentState.report.id, 'delay', 'Action deferred by operator'); }} disabled={!currentState}>⏳ Delay</button>
                     <button className="btn safe" style={{ flex: 1, padding: '10px', fontSize: '0.85rem' }} onClick={() => { if (currentState) markReportAction(currentState.report.id, 'complete', 'Corrective action completed'); }} disabled={!currentState}>✓ Mark complete</button>
+                  <button className="btn primary" style={{ flex: 1, padding: '10px', fontSize: '0.85rem', background: 'rgba(239,68,68,0.15)', color: '#ef4444', border: '1px solid #ef4444' }} onClick={() => { if (currentState) markReportAction(currentState.report.id, 'escalate'); }} disabled={!currentState}><span className="material-symbols-outlined" style={{fontSize: '1.1rem', marginRight: '6px', verticalAlign: 'middle'}}>emergency_home</span> <span style={{verticalAlign: 'middle'}}>Escalate to HSE</span></button>
                   </div>
                   {/* Action Response */}
                   {actionResponse && (
-                    <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 8, background: actionResponse.action === 'complete' ? 'rgba(34,197,94,0.12)' : 'rgba(239,68,68,0.12)', border: `1px solid ${actionResponse.action === 'complete' ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}`, transition: 'all 0.3s ease' }}>
+                    <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 0, background: actionResponse.action === 'escalate' ? 'rgba(239,68,68,0.15)' : actionResponse.action === 'complete' ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.12)', border: `1px solid $`, transition: 'all 0.3s ease' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-                        <span style={{ fontSize: '1rem' }}>{actionResponse.action === 'complete' ? '✅' : '⏳'}</span>
-                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: actionResponse.action === 'complete' ? 'var(--safe)' : 'var(--critical)' }}>
-                          {actionResponse.action === 'complete' ? 'ACTION COMPLETED' : 'ACTION DELAYED'}
+                        <span style={{ fontSize: '1rem' }}></span>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: actionResponse.action === 'escalate' ? '#ef4444' : actionResponse.action === 'complete' ? 'var(--safe)' : 'var(--warning)' }}>
+                          {actionResponse.action === 'escalate' ? 'ESCALATED TO HSE' : actionResponse.action === 'complete' ? 'ACTION COMPLETED' : 'ACTION DELAYED'}
                         </span>
                       </div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{actionResponse.message}</div>
@@ -933,7 +941,7 @@ function App() {
                       {currentState.extracted_entities.hazards.map(e => <span key={e} className="tag hazard">{e.replace('_', ' ')}</span>)}
                       {currentState.extracted_entities.locations.map(e => <span key={e} className="tag location">{e}</span>)}
                       {currentState.language && currentState.language.is_multilingual && (
-                        <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: 10, fontSize: '0.7rem', fontWeight: 600, background: 'rgba(168,85,247,0.2)', color: '#c084fc', marginLeft: 4 }}>
+                        <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: 0, fontSize: '0.7rem', fontWeight: 600, background: 'rgba(168,85,247,0.2)', color: '#c084fc', marginLeft: 4 }}>
                           {currentState.language.detected_language === 'hinglish' ? '🇮🇳 Hinglish' : '🇮🇳 Hindi'} detected
                         </span>
                       )}
@@ -941,14 +949,14 @@ function App() {
                     </div>
                     {/* Classification Confidence */}
                     {currentState.classification && (
-                      <div style={{ marginTop: 12, padding: '10px 12px', background: 'rgba(255,255,255,0.03)', borderRadius: 8, border: '1px solid rgba(255,255,255,0.06)' }}>
+                      <div style={{ marginTop: 12, padding: '10px 12px', background: 'rgba(255,255,255,0.03)', borderRadius: 0, border: '1px solid rgba(255,255,255,0.06)' }}>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Classification Confidence</div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                           <span style={{ fontSize: '1.4rem', fontWeight: 700, color: currentState.classification.confidence >= 60 ? 'var(--safe)' : currentState.classification.confidence >= 35 ? 'var(--warning)' : 'var(--critical)' }}>
                             {currentState.classification.confidence}%
                           </span>
                           {currentState.classification.is_novel && (
-                            <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 10, background: 'rgba(239,68,68,0.2)', color: 'var(--critical)', fontWeight: 600 }}>NOVEL HAZARD</span>
+                            <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 0, background: 'rgba(239,68,68,0.2)', color: 'var(--critical)', fontWeight: 600 }}>NOVEL HAZARD</span>
                           )}
                         </div>
                         {/* Top 3 classes */}
@@ -956,8 +964,8 @@ function App() {
                           {Object.entries(currentState.classification.per_class || {}).slice(0, 3).map(([cls, prob]) => (
                             <div key={cls} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', minWidth: 110, textAlign: 'right' }}>{cls}</div>
-                              <div style={{ flex: 1, height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 3, overflow: 'hidden' }}>
-                                <div style={{ height: '100%', width: `${prob}%`, background: prob === Object.values(currentState.classification.per_class || {})[0] ? 'var(--primary)' : 'rgba(255,255,255,0.15)', borderRadius: 3, transition: 'width 0.5s ease' }}></div>
+                              <div style={{ flex: 1, height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 0, overflow: 'hidden' }}>
+                                <div style={{ height: '100%', width: `${prob}%`, background: prob === Object.values(currentState.classification.per_class || {})[0] ? 'var(--primary)' : 'rgba(255,255,255,0.15)', borderRadius: 0, transition: 'width 0.5s ease' }}></div>
                               </div>
                               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', minWidth: 35 }}>{prob}%</div>
                             </div>
@@ -967,17 +975,17 @@ function App() {
                     )}
                     {/* Severity + Shift + Quantities */}
                     <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                      <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 10, fontWeight: 600, background: currentState.extracted_entities.severity >= 4 ? 'rgba(239,68,68,0.2)' : currentState.extracted_entities.severity >= 3 ? 'rgba(245,158,11,0.2)' : 'rgba(34,197,94,0.15)', color: currentState.extracted_entities.severity >= 4 ? 'var(--critical)' : currentState.extracted_entities.severity >= 3 ? 'var(--warning)' : 'var(--safe)' }}>
+                      <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 0, fontWeight: 600, background: currentState.extracted_entities.severity >= 4 ? 'rgba(239,68,68,0.2)' : currentState.extracted_entities.severity >= 3 ? 'rgba(245,158,11,0.2)' : 'rgba(34,197,94,0.15)', color: currentState.extracted_entities.severity >= 4 ? 'var(--critical)' : currentState.extracted_entities.severity >= 3 ? 'var(--warning)' : 'var(--safe)' }}>
                         Severity: {currentState.extracted_entities.severity}/5
                       </span>
                       {currentState.extracted_entities.shift_info?.is_night_shift && (
-                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 10, background: 'rgba(99,102,241,0.2)', color: '#818cf8', fontWeight: 600 }}>🌙 Night Shift</span>
+                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 0, background: 'rgba(99,102,241,0.2)', color: '#818cf8', fontWeight: 600 }}>🌙 Night Shift</span>
                       )}
                       {currentState.extracted_entities.shift_info?.is_shift_change && (
-                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 10, background: 'rgba(168,85,247,0.2)', color: '#c084fc', fontWeight: 600 }}>🔄 Shift Change</span>
+                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 0, background: 'rgba(168,85,247,0.2)', color: '#c084fc', fontWeight: 600 }}>🔄 Shift Change</span>
                       )}
                       {currentState.extracted_entities.quantities?.length > 0 && (
-                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 10, background: 'rgba(245,158,11,0.2)', color: 'var(--warning)', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: 0, background: 'rgba(245,158,11,0.2)', color: 'var(--warning)', fontWeight: 600 }}>
                           📊 {currentState.extracted_entities.quantities.map(q => q.raw).join(', ')}
                         </span>
                       )}
@@ -1043,7 +1051,7 @@ function App() {
             {/* Graph */}
             <div className="panel surface-panel col-span-2" id="precursor-chain-panel" style={{ height: 400 }}>
               <div className="panel-header"><h3>Precursor Chain (Temporal Graph)</h3></div>
-              <div className="panel-body" style={{ padding: 0 }}>
+              <div className="panel-body" style={{ padding: 0, backgroundImage: "url('/graph-bg.png')", backgroundSize: "cover", backgroundPosition: "center", overflow: "hidden" }}>
                 <CytoscapeComponent
                   elements={graphElements}
                   style={{ width: '100%', height: '100%' }}
@@ -1071,7 +1079,7 @@ function App() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div className="timeline-date">{new Date(r.report.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - {r.report.id}</div>
                           {r.response && (
-                            <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: 8, background: r.response.status === 'completed' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)', color: r.response.status === 'completed' ? 'var(--safe)' : 'var(--critical)' }}>
+                            <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: 0, background: r.response.status === 'completed' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)', color: '#ffffff' }}>
                               {r.response.status === 'completed' ? '✅ Resolved' : '⏳ Delayed'}
                             </span>
                           )}
@@ -1096,16 +1104,28 @@ function App() {
         {activeTab === 'Reports' && (
           <div className="dashboard-grid tab-content">
             <div className="panel surface-panel col-span-3" style={{ overflowY: 'auto', maxHeight: '80vh' }}>
-              <div className="panel-header">
+              <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3>All Processed Reports ({stateData ? stateData.total_reports : 0})</h3>
+                <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.8rem', color: '#ffffff' }}>Sort by:</span>
+                  <select 
+                    value={sortOrder} 
+                    onChange={e => setSortOrder(e.target.value)}
+                    style={{ background: 'var(--bg-main)', color: '#ffffff', border: '1px solid var(--border)', padding: '6px 12px', fontSize: '0.85rem', outline: 'none' }}
+                  >
+                    <option value="risk">Highest Risk (Proactive)</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                  </select>
+                </div>
               </div>
               <div className="panel-body">
-                {stateData && stateData.reports && stateData.reports.length > 0 ? (
+                {sortedReports.length > 0 ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {stateData.reports.slice().reverse().map((r) => (
+                    {sortedReports.map((r) => (
                       <div key={r.report.id} style={{
                         padding: 16,
-                        borderRadius: 8,
+                        borderRadius: 0,
                         border: r.is_precursor ? '1px solid var(--critical)' : '1px solid var(--border)',
                         background: r.is_precursor ? 'rgba(239,68,68,0.05)' : 'rgba(0,0,0,0.2)'
                       }}>
@@ -1116,21 +1136,21 @@ function App() {
                           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                             <span className="tag incident">{r.report_class}</span>
                             <span style={{
-                              padding: '4px 12px', borderRadius: 16, fontSize: '0.8rem', fontWeight: 700,
+                              padding: '4px 12px', borderRadius: 0, fontSize: '0.8rem', fontWeight: 700,
                               background: r.risk_data.score >= 70 ? 'rgba(239,68,68,0.2)' : r.risk_data.score >= 40 ? 'rgba(245,158,11,0.2)' : 'rgba(34,197,94,0.2)',
-                              color: r.risk_data.score >= 70 ? 'var(--critical)' : r.risk_data.score >= 40 ? 'var(--warning)' : 'var(--safe)',
+                              color: '#ffffff',
                               border: `1px solid ${r.risk_data.score >= 70 ? 'var(--critical)' : r.risk_data.score >= 40 ? 'var(--warning)' : 'var(--safe)'}`
                             }}>{r.risk_data.score}/100</span>
-                            {r.is_precursor && <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--critical)' }}>PRECURSOR</span>}
+                            {r.is_precursor && <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ffffff' }}>PRECURSOR</span>}
                             {/* Action status badge */}
                             {r.response && (
-                              <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '3px 10px', borderRadius: 12, background: r.response.status === 'completed' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)', color: r.response.status === 'completed' ? 'var(--safe)' : 'var(--critical)', border: `1px solid ${r.response.status === 'completed' ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}` }}>
+                              <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '3px 10px', borderRadius: 0, background: r.response.status === 'completed' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)', color: '#ffffff', border: `1px solid ${r.response.status === 'completed' ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}` }}>
                                 {r.response.status === 'completed' ? '✅ RESOLVED' : '⏳ DELAYED'}
                               </span>
                             )}
                           </div>
                         </div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 8, fontStyle: 'italic' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#ffffff', marginBottom: 8, fontStyle: 'italic' }}>
                           "{r.report.text}"
                         </div>
                         <TranslateButton text={r.report.text} language={r.language} />
@@ -1142,7 +1162,7 @@ function App() {
                         {r.risk_data.deltas && Object.keys(r.risk_data.deltas).length > 0 && (
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: '0.75rem' }}>
                             {Object.entries(r.risk_data.deltas).map(([k,v]) => (
-                              <span key={k} style={{ padding: '2px 8px', borderRadius: 4, background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)', color: 'var(--warning)' }}>+{v} {k}</span>
+                              <span key={k} style={{ padding: '2px 8px', borderRadius: 0, background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)', color: '#ffffff' }}>+{v} {k}</span>
                             ))}
                           </div>
                         )}
@@ -1160,6 +1180,90 @@ function App() {
           <EventGraphTab graphElements={graphElements} setCy={setCy} stateData={stateData} />
         )}
 
+        {/* ═══ ALERTS TAB ═══ */}
+        {activeTab === 'Alerts' && (
+          <div className="tab-content" style={{ padding: '24px' }}>
+            <div className="dashboard-grid">
+              {/* Alert Status */}
+              <div className="panel surface-panel col-span-3" style={{ padding: 24 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24 }}>
+                  <div style={{ width: 12, height: 12, background: alarmActive ? '#ef4444' : '#22c55e', animation: alarmActive ? 'pulsing 1s infinite' : 'none' }} />
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{alarmActive ? '⚠ ACTIVE ALERT — Immediate Action Required' : 'No Active Alerts — System Normal'}</h3>
+                </div>
+                {currentState ? (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+                    <div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 8 }}>CURRENT REPORT</div>
+                      <div style={{ fontWeight: 700, marginBottom: 4 }}>{currentState.report?.id}</div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: 16 }}>"{currentState.report?.text}"</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 4 }}>RISK SCORE</div>
+                      <div style={{ fontSize: '2.5rem', fontWeight: 800, color: currentState.risk_data?.score >= 70 ? '#ef4444' : currentState.risk_data?.score >= 40 ? '#f59e0b' : '#22c55e' }}>
+                        {currentState.risk_data?.score}/100
+                      </div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 700, letterSpacing: 2, marginTop: 4 }}>{currentState.risk_data?.level}</div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 8 }}>RECOMMENDED ACTIONS</div>
+                      {currentState.risk_data?.recommended_actions?.map((a, i) => (
+                        <div key={i} style={{ padding: '8px 12px', borderLeft: '3px solid #18c6d9', marginBottom: 8, background: 'rgba(24,198,217,0.05)', fontSize: '0.85rem' }}>• {a}</div>
+                      ))}
+                      <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
+                        <button className="btn secondary" onClick={() => markReportAction(currentState.report?.id, 'delay')} style={{ flex: 1, padding: '10px', border: '1px solid var(--border)' }}>
+                          ⏳ Delay
+                        </button>
+                        <button className="btn primary" onClick={() => markReportAction(currentState.report?.id, 'complete')} style={{ flex: 1, padding: '10px' }}>
+                          ✓ Mark Complete
+                        </button>
+                        <button className="btn primary" onClick={() => markReportAction(currentState.report?.id, 'escalate')} style={{ flex: 1, padding: '10px', background: 'rgba(239,68,68,0.15)', color: '#ef4444', border: '1px solid #ef4444' }}>
+                          <span className="material-symbols-outlined" style={{fontSize: '1.1rem', marginRight: '6px', verticalAlign: 'middle'}}>emergency_home</span> <span style={{verticalAlign: 'middle'}}>Escalate to HSE</span>
+                        </button>
+                      </div>
+
+                      {actionResponse && (
+                        <div style={{ marginTop: 16, padding: '12px', borderRadius: 0, background: actionResponse.action === 'escalate' ? 'rgba(239,68,68,0.15)' : actionResponse.action === 'complete' ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.12)', border: `1px solid ${actionResponse.action === 'escalate' ? '#ef4444' : actionResponse.action === 'complete' ? 'var(--safe)' : 'var(--warning)'}` }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                            <span style={{ fontSize: '1.2rem' }}></span>
+                            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: actionResponse.action === 'escalate' ? '#ef4444' : actionResponse.action === 'complete' ? 'var(--safe)' : 'var(--warning)' }}>
+                              {actionResponse.action === 'escalate' ? 'ESCALATED TO HSE' : actionResponse.action === 'complete' ? 'ACTION COMPLETED' : 'ACTION DELAYED'}
+                            </span>
+                          </div>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{actionResponse.message}</div>
+                        </div>
+                      )}
+
+                    </div>
+                  </div>
+                ) : (
+                  <div className="empty-state">No reports loaded — click Load Report to begin</div>
+                )}
+              </div>
+              {/* Custom Input */}
+              <div className="panel surface-panel col-span-3" style={{ padding: 24 }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: 1, fontWeight: 700, marginBottom: 12 }}>MANUAL REPORT INPUT</div>
+                <textarea value={customText} onChange={(e) => setCustomText(e.target.value)}
+                  placeholder="Type or paste a safety incident report here..."
+                  rows={5}
+                  style={{ width: '100%', padding: 12, background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', color: 'var(--text-main)', fontFamily: 'inherit', fontSize: '0.85rem', resize: 'vertical', marginBottom: 12 }} />
+                <button className="btn primary" onClick={submitCustomReport} disabled={submitting || !customText.trim()} style={{ padding: '10px 20px' }}>
+                  {submitting ? 'Analyzing...' : '🔍 Analyze Custom Report'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ═══ MAP TAB ═══ */}
+        {activeTab === 'Map' && (
+          <div className="tab-content" style={{ padding: '24px' }}>
+            <div className="panel surface-panel" style={{ height: 'calc(100vh - 160px)' }}>
+              <div className="panel-header"><h3>Facility Location Heatmap — Duliajan, Assam</h3></div>
+              <div className="panel-body" style={{ padding: 0, height: 'calc(100% - 57px)' }}>
+                <LocationMap analytics={analytics} />
+              </div>
+            </div>
+          </div>
+        )}
+
 {/* ═══ ANALYTICS TAB ═══ */}
         
         {activeTab === 'AI Engines' && (
@@ -1171,7 +1275,7 @@ function App() {
           <div className="dashboard-grid" id="analytics-panel">
             {/* Risk Trend Sparkline */}
             <div className="panel surface-panel col-span-3">
-              <div className="panel-header"><h3>📈 Risk Score Trend</h3></div>
+              <div className="panel-header"><h3>Risk Score Trend</h3></div>
               <div className="panel-body">
                 {analytics && analytics.risk_trend.length > 0 ? (
                   <div>
@@ -1187,31 +1291,31 @@ function App() {
 
             {/* Location Heatmap */}
             <div className="panel surface-panel">
-              <div className="panel-header"><h3>📍 Location Distribution</h3></div>
+              <div className="panel-header"><h3>Location Distribution</h3></div>
               <div className="panel-body">
-                {analytics ? <BarChart data={analytics.location_distribution} title="" color="var(--safe)" /> : <div className="empty-state">Loading...</div>}
+                {analytics ? <BarChart data={analytics.location_distribution} title="" color="#000000" /> : <div className="empty-state">Loading...</div>}
               </div>
             </div>
 
             {/* Equipment Frequency */}
             <div className="panel surface-panel">
-              <div className="panel-header"><h3>⚙️ Equipment Frequency</h3></div>
+              <div className="panel-header"><h3>Equipment Frequency</h3></div>
               <div className="panel-body">
-                {analytics ? <BarChart data={analytics.equipment_frequency} title="" color="var(--primary)" /> : <div className="empty-state">Loading...</div>}
+                {analytics ? <BarChart data={analytics.equipment_frequency} title="" color="#000000" /> : <div className="empty-state">Loading...</div>}
               </div>
             </div>
 
             {/* Hazard Distribution */}
             <div className="panel surface-panel">
-              <div className="panel-header"><h3>⚠️ Hazard Types</h3></div>
+              <div className="panel-header"><h3>Hazard Types</h3></div>
               <div className="panel-body">
-                {analytics ? <BarChart data={analytics.hazard_distribution} title="" color="var(--warning)" /> : <div className="empty-state">Loading...</div>}
+                {analytics ? <BarChart data={analytics.hazard_distribution} title="" color="#000000" /> : <div className="empty-state">Loading...</div>}
               </div>
             </div>
 
             {/* Location Heatmap */}
             <div className="panel surface-panel col-span-3">
-              <div className="panel-header"><h3>🗺️ Facility Location Heatmap — Duliajan, Assam</h3></div>
+              <div className="panel-header"><h3>Facility Location Heatmap — Duliajan, Assam</h3></div>
               <div className="panel-body" style={{ padding: 0 }}>
                 <LocationMap analytics={analytics} />
               </div>
@@ -1272,7 +1376,7 @@ function App() {
         <button className="btn secondary" onClick={() => setShowMobileInput(true)}>
           ✏️ Type Report
         </button>
-        <button onClick={handleLogout} style={{ background: 'none', border: '1px solid rgba(239,68,68,0.3)', color: 'var(--critical)', padding: '6px 10px', borderRadius: 8, fontSize: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>
+        <button onClick={handleLogout} style={{ background: 'none', border: '1px solid rgba(239,68,68,0.3)', color: 'var(--critical)', padding: '6px 10px', borderRadius: 0, fontSize: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>
           Sign Out
         </button>
       </div>
@@ -1291,7 +1395,7 @@ function App() {
               onChange={(e) => setCustomText(e.target.value)}
               placeholder='Describe the safety incident...'
               rows={5}
-              style={{ width: '100%', padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border)', color: 'var(--text-main)', fontFamily: 'inherit', fontSize: '0.9rem', resize: 'vertical', marginBottom: 12 }}
+              style={{ width: '100%', padding: 12, borderRadius: 0, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border)', color: 'var(--text-main)', fontFamily: 'inherit', fontSize: '0.9rem', resize: 'vertical', marginBottom: 12 }}
             />
             <button
               className="btn primary"

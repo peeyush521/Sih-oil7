@@ -1,1 +1,46 @@
-Access is denied.
+[auth] SQLite database ready at C:\Users\saifa\.gemini\antigravity\scratch\sih_safety_precursor\users.db
+[mongo] MongoDB unavailable (localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6a998e996880120a5173ab43, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>), using JSON fallback
+[persist] Restored 1 reports
+[graph] Rebuilt graph with 3 nodes, 2 edges
+INFO:     127.0.0.1:50445 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63656 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63657 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63658 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63658 - "GET /assets/index-hEuAEp-k.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63659 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63658 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63659 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63661 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63661 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50992 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50992 - "GET /assets/index-hEuAEp-k.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65110 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50992 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65110 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50639 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50992 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50639 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52419 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52419 - "GET /api/predictions HTTP/1.1" 200 OK
+[Anomaly] scikit-learn Isolation Forest available
+[Anomaly] Too few reports for training
+INFO:     127.0.0.1:52419 - "GET /api/anomalies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52419 - "GET /api/predictions HTTP/1.1" 200 OK
+[classifier] Trained on 156 reports, test accuracy: 97.4%
+[classifier] Precision: 98.6%, Recall: 98.8%, F1: 98.6%
+[classifier] Classes: ['Chemical/Gas Release', 'Cut/Abrasion', 'Electrical', 'Fall/Slip', 'Manual/Mechanical', 'Mechanical/Crush', 'Thermal/Burn']
+[mongo] MongoDB unavailable (localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6a998f626880120a5173ab44, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>), using JSON fallback
+INFO:     127.0.0.1:52419 - "POST /api/process_next HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52419 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/predictions HTTP/1.1" 200 OK
+[Anomaly] Too few reports for training
+INFO:     127.0.0.1:50764 - "GET /api/anomalies HTTP/1.1" 200 OK
+[GNN] PyG not available - using spectral fallback
+INFO:     127.0.0.1:50764 - "GET /api/gnn_analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/fatigue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/benchmark HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/benchmark HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/predictions HTTP/1.1" 200 OK

@@ -1,9 +1,65 @@
-[mongo] MongoDB unavailable (localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6a91dc54807b6a0d09110294, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>), using JSON fallback
-[persist] Restored 6 reports
-INFO:     127.0.0.1:60693 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60694 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60695 - "GET /assets/index-B2ha2fh1.css HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60694 - "GET /assets/index-CmbsZNpt.js HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60695 - "GET /api/analytics HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60694 - "GET /api/state HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60694 - "GET /api/graph_data HTTP/1.1" 200 OK
+[auth] SQLite database ready at C:\Users\saifa\.gemini\antigravity\scratch\sih_safety_precursor\users.db
+[mongo] MongoDB unavailable (localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 3.0s, Topology Description: <TopologyDescription id: 6a948c4ab3514731a3e7bb9d, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>), using JSON fallback
+[persist] Restored 55 reports
+[graph] Rebuilt graph with 117 nodes, 184 edges
+INFO:     127.0.0.1:59940 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59956 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /assets/index-Cwwvm4v_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59960 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59960 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59960 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET /assets/index-Cwwvm4v_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57293 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57293 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55242 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55244 - "GET /api/predictions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55022 - "GET /api/predictions HTTP/1.1" 200 OK
+[Anomaly] scikit-learn Isolation Forest available
+[Anomaly] Isolation Forest trained on 55 samples
+[Anomaly] Normal profile computed (55 reports)
+INFO:     127.0.0.1:64062 - "GET /api/anomalies HTTP/1.1" 200 OK
+[GNN] PyG not available - using spectral fallback
+INFO:     127.0.0.1:64067 - "GET /api/gnn_analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64068 - "GET /api/fatigue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64070 - "GET /api/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54275 - "GET /api/predictions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET /assets/index-Cwwvm4v_.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58830 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58830 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63198 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49291 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49291 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54496 - "GET /api/predictions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64548 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64630 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64630 - "GET /assets/index-CvCrWqUT.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62268 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62268 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64630 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54682 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50951 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50951 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50951 - "GET /api/predictions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /assets/index-CvCrWqUT.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61854 - "GET /assets/index-Cs0qqiGs.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61854 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59707 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60564 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/graph_data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/predictions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54341 - "GET /api/health HTTP/1.1" 200 OK

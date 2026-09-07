@@ -1,21 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import CytoscapeComponent from 'react-cytoscapejs';
 
-// Risk level color map
 const getRiskColor = (score) => {
-  if (score >= 70) return '#ef4444'; // CRITICAL - red
-  if (score >= 40) return '#f59e0b'; // WARNING - amber
-  return '#10b981'; // NORMAL - green
-};
-
-// Edge color by relationship type
-const getEdgeColor = (relation) => {
-  switch (relation) {
-    case 'CAUSED_BY': return '#ef4444';
-    case 'INVOLVES': return '#3b82f6';
-    case 'OCCURRED_AT': return '#10b981';
-    default: return 'rgba(255,255,255,0.3)';
-  }
+  if (score >= 70) return '#ef4444';
+  if (score >= 40) return '#f59e0b';
+  return '#10b981';
 };
 
 export default function EventGraphTab({ graphElements, setCy, stateData }) {
@@ -24,70 +13,46 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const cyRef = useRef(null);
 
-  // Get unique equipment names for filter dropdown
   const equipmentList = [...new Set(
     graphElements
       .filter(e => e.data && e.data.type === 'Equipment')
       .map(e => e.data.label)
   )].sort();
 
-  // Filter elements based on selected filter
   const filteredElements = graphElements.filter(el => {
     if (filter === 'all') return true;
-    if (filter === 'critical') {
-      if (el.data.source !== undefined) return true; // keep all edges
-      return el.data.type !== 'Incident' || (el.data.risk_score || 0) >= 70;
-    }
-    if (filter === 'warnings') {
-      if (el.data.source !== undefined) return true;
-      return el.data.type !== 'Incident' || ((el.data.risk_score || 0) >= 40 && (el.data.risk_score || 0) < 70);
-    }
-    if (filter === 'precursors') {
-      if (el.data.source !== undefined) return true;
-      return el.data.type !== 'Incident' || el.data.is_precursor;
-    }
-    // For risk-level filters, also include connected nodes
     if (['critical', 'warnings', 'precursors'].includes(filter)) {
       const includedIncidents = new Set();
       const includedNodes = new Set();
-      graphElements.forEach(el => {
-        if (el.data.source !== undefined) return; // skip edges for now
-        if (el.data.type === 'Incident') {
-          const score = el.data.risk_score || 0;
-          if (filter === 'critical' && score >= 70) includedIncidents.add(el.data.id);
-          if (filter === 'warnings' && score >= 40 && score < 70) includedIncidents.add(el.data.id);
-          if (filter === 'precursors' && el.data.is_precursor) includedIncidents.add(el.data.id);
+      graphElements.forEach(el2 => {
+        if (el2.data.source !== undefined) return;
+        if (el2.data.type === 'Incident') {
+          const score = el2.data.risk_score || 0;
+          if (filter === 'critical' && score >= 70) includedIncidents.add(el2.data.id);
+          if (filter === 'warnings' && score >= 40 && score < 70) includedIncidents.add(el2.data.id);
+          if (filter === 'precursors' && el2.data.is_precursor) includedIncidents.add(el2.data.id);
         }
       });
-      // Add connected equipment, locations, hazards
-      graphElements.forEach(el => {
-        if (el.data.source !== undefined) {
-          if (includedIncidents.has(el.data.source)) {
-            includedNodes.add(el.data.target);
-          }
-          if (includedIncidents.has(el.data.target)) {
-            includedNodes.add(el.data.source);
-          }
+      graphElements.forEach(el2 => {
+        if (el2.data.source !== undefined) {
+          if (includedIncidents.has(el2.data.source)) includedNodes.add(el2.data.target);
+          if (includedIncidents.has(el2.data.target)) includedNodes.add(el2.data.source);
         }
       });
       includedIncidents.forEach(id => includedNodes.add(id));
-      // Keep nodes in set + their edges
       if (el.data.source !== undefined) {
         return includedNodes.has(el.data.source) && includedNodes.has(el.data.target);
       }
       return includedNodes.has(el.data.id);
     }
-
-    // Filter by equipment name
     if (filter.startsWith('eq:')) {
       const eqName = filter.slice(3);
-      // Find all incidents connected to this equipment
       const connectedIncidents = new Set();
-      graphElements.forEach(el => {
-        if (el.data.source !== undefined) {
-          if (el.data.source === eqName || el.data.target === eqName) {
-            connectedIncidents.add(el.data.source);
-            connectedIncidents.add(el.data.target);
+      graphElements.forEach(el2 => {
+        if (el2.data.source !== undefined) {
+          if (el2.data.source === eqName || el2.data.target === eqName) {
+            connectedIncidents.add(el2.data.source);
+            connectedIncidents.add(el2.data.target);
           }
         }
       });
@@ -100,7 +65,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
     return true;
   });
 
-  // Remove orphaned edges (edges referencing nodes not in filtered set)
   const filteredNodeIds = new Set(filteredElements.filter(e => !e.data.source).map(e => e.data.id));
   const finalElements = filteredElements.filter(el => {
     if (el.data.source !== undefined) {
@@ -109,9 +73,7 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
     return true;
   });
 
-  // Build stylesheet with risk-level coloring
   const stylesheet = [
-    // Base node style
     {
       selector: 'node',
       style: {
@@ -130,7 +92,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'border-color': 'rgba(255,255,255,0.2)',
       }
     },
-    // Incident nodes — colored by risk score
     {
       selector: 'node[type="Incident"][?is_precursor]',
       style: {
@@ -155,6 +116,11 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'background-color': '#ef4444',
         'border-width': 2,
         'border-color': '#f87171',
+        'shadow-blur': 25,
+        'shadow-color': '#ef4444',
+        'shadow-opacity': 0.85,
+        'shadow-offset-x': 0,
+        'shadow-offset-y': 0,
       }
     },
     {
@@ -166,6 +132,11 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'background-color': '#f59e0b',
         'border-width': 2,
         'border-color': '#fbbf24',
+        'shadow-blur': 16,
+        'shadow-color': '#f59e0b',
+        'shadow-opacity': 0.6,
+        'shadow-offset-x': 0,
+        'shadow-offset-y': 0,
       }
     },
     {
@@ -177,9 +148,13 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'background-color': '#10b981',
         'border-width': 1,
         'border-color': '#34d399',
+        'shadow-blur': 10,
+        'shadow-color': '#10b981',
+        'shadow-opacity': 0.35,
+        'shadow-offset-x': 0,
+        'shadow-offset-y': 0,
       }
     },
-    // Equipment nodes — larger hexagons
     {
       selector: 'node[type="Equipment"]',
       style: {
@@ -190,9 +165,13 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'font-size': '10px',
         'border-width': 2,
         'border-color': '#818cf8',
+        'shadow-blur': 18,
+        'shadow-color': '#6366f1',
+        'shadow-opacity': 0.5,
+        'shadow-offset-x': 0,
+        'shadow-offset-y': 0,
       }
     },
-    // Location nodes — diamonds
     {
       selector: 'node[type="Location"]',
       style: {
@@ -205,7 +184,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'border-color': '#34d399',
       }
     },
-    // Hazard nodes — triangles
     {
       selector: 'node[type="Hazard"]',
       style: {
@@ -218,7 +196,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'border-color': '#fbbf24',
       }
     },
-    // Edge styles by relationship type
     {
       selector: 'edge[label="CAUSED_BY"]',
       style: {
@@ -235,6 +212,9 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'text-background-color': '#1e293b',
         'text-background-opacity': 0.8,
         'text-background-padding': '2px',
+        'shadow-blur': 12,
+        'shadow-color': '#ef4444',
+        'shadow-opacity': 0.6,
       }
     },
     {
@@ -253,6 +233,9 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'text-background-color': '#1e293b',
         'text-background-opacity': 0.8,
         'text-background-padding': '2px',
+        'shadow-blur': 10,
+        'shadow-color': '#3b82f6',
+        'shadow-opacity': 0.5,
       }
     },
     {
@@ -271,9 +254,11 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
         'text-background-color': '#1e293b',
         'text-background-opacity': 0.8,
         'text-background-padding': '2px',
+        'shadow-blur': 8,
+        'shadow-color': '#10b981',
+        'shadow-opacity': 0.4,
       }
     },
-    // Hover effect
     {
       selector: 'node:selected',
       style: {
@@ -285,33 +270,13 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
   ];
 
   const layout = {
-    name: 'concentric',
-    animate: true,
-    animationDuration: 800,
-    padding: 60,
-    minNodeSpacing: 100,
-    concentric: function(node) {
-      // Precursors at center, then by risk score, then equipment, then locations, then hazards
-      const type = node.data('type');
-      const isPrecursor = node.data('is_precursor');
-      const riskScore = node.data('risk_score') || 0;
-      if (isPrecursor) return 10;
-      if (type === 'Incident') return 8 - Math.floor(riskScore / 25);
-      if (type === 'Equipment') return 5;
-      if (type === 'Location') return 3;
-      if (type === 'Hazard') return 2;
-      return 1;
-    },
-    levelWidth: function() { return 2; },
-    avoidOverlap: true,
-    spacingFactor: 1.2,
+    name: "random", animate: true, animationDuration: 800, padding: 50, boundingBox: { x1: -1000, y1: -1000, x2: 1000, y2: 1000 }
   };
 
   const handleCyRef = (cy) => {
     cyRef.current = cy;
     if (setCy) setCy(cy);
 
-    // Hover tooltip
     cy.on('mouseover', 'node', (evt) => {
       const node = evt.target;
       const data = node.data();
@@ -322,6 +287,55 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
 
     cy.on('mouseout', 'node', () => {
       setHoveredNode(null);
+    });
+
+    cy.edges().style({
+      'line-style': 'dashed',
+      'line-dash-pattern': [8, 5],
+      'opacity': 0.85,
+    });
+
+    let dashOffset = 0;
+    let rafId;
+    const tick = () => {
+      dashOffset -= 0.9;
+      cy.edges().style('line-dash-offset', dashOffset);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    const precursors = cy.nodes('[?is_precursor]');
+    let pulseCancelled = false;
+    const pulsePrecursors = () => {
+      if (pulseCancelled || precursors.length === 0) return;
+      precursors
+        .animate({ style: { 'overlay-opacity': 0.4, 'overlay-color': '#ef4444', 'overlay-padding': 14 } }, { duration: 700 })
+        .animate({ style: { 'overlay-opacity': 0, 'overlay-padding': 4 } }, { duration: 700, complete: pulsePrecursors });
+    };
+    pulsePrecursors();
+
+    const driftable = cy.nodes().not(precursors);
+    let driftCancelled = false;
+    const driftLoop = () => {
+      if (driftCancelled) return;
+      driftable.forEach((node) => {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 3 + Math.random() * 4;
+        const pos = node.position();
+        node.animate(
+          { position: { x: pos.x + Math.cos(angle) * dist, y: pos.y + Math.sin(angle) * dist } },
+          { duration: 2200 + Math.random() * 1400, easing: 'ease-in-out-sine' }
+        );
+      });
+      setTimeout(driftLoop, 2600);
+    };
+    const driftTimeout = setTimeout(driftLoop, 900);
+
+    cy.on('destroy', () => {
+      pulseCancelled = true;
+      driftCancelled = true;
+      clearTimeout(driftTimeout);
+      cancelAnimationFrame(rafId);
     });
   };
 
@@ -334,7 +348,13 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
       {/* Filter Controls */}
       <div className="panel surface-panel col-span-3">
         <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3>🔗 Precursor Chain (Temporal Knowledge Graph)</h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            Precursor Chain (Temporal Knowledge Graph)
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '2px 10px', borderRadius: 0, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.4)' }}>
+              <span className="pulse" style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--safe)' }} />
+              <span style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: 0.5, color: 'var(--safe)' }}>LIVE</span>
+            </span>
+          </h3>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>FILTER:</span>
             <select
@@ -344,7 +364,7 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
                 background: 'var(--bg-surface2)',
                 color: 'var(--text-main)',
                 border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: 6,
+                borderRadius: 0,
                 padding: '4px 8px',
                 fontSize: '0.75rem',
                 cursor: 'pointer',
@@ -366,7 +386,7 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
 
       {/* Graph */}
       <div className="panel surface-panel col-span-3" style={{ height: 550, position: 'relative' }}>
-        <div className="panel-body" style={{ padding: 0, height: '100%', position: 'relative' }}>
+        <div className="panel-body" style={{ padding: 0, height: "100%", position: "relative", backgroundImage: "url('/graph-bg.png')", backgroundSize: "cover", backgroundPosition: "center", overflow: "hidden" }}>
           {finalElements.length > 0 ? (
             <>
               <CytoscapeComponent
@@ -376,7 +396,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
                 layout={layout}
                 cy={handleCyRef}
               />
-              {/* Hover Tooltip */}
               {hoveredNode && hoveredNode.type === 'Incident' && (
                 <div style={{
                   position: 'absolute',
@@ -384,7 +403,7 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
                   top: Math.min(tooltipPos.y - 10, 400),
                   background: 'rgba(15, 23, 42, 0.95)',
                   border: `2px solid ${getRiskColor(hoveredNode.risk_score || 0)}`,
-                  borderRadius: 8,
+                  borderRadius: 0,
                   padding: '10px 14px',
                   maxWidth: 300,
                   zIndex: 100,
@@ -411,7 +430,6 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
                   </div>
                 </div>
               )}
-              {/* Hover for non-incident nodes */}
               {hoveredNode && hoveredNode.type !== 'Incident' && (
                 <div style={{
                   position: 'absolute',
@@ -419,7 +437,7 @@ export default function EventGraphTab({ graphElements, setCy, stateData }) {
                   top: Math.min(tooltipPos.y - 10, 400),
                   background: 'rgba(15, 23, 42, 0.95)',
                   border: '1px solid rgba(255,255,255,0.15)',
-                  borderRadius: 8,
+                  borderRadius: 0,
                   padding: '8px 12px',
                   zIndex: 100,
                   pointerEvents: 'none',

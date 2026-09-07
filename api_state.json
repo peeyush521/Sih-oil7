@@ -1,5 +1,5 @@
 {
-  "total_reports": 16,
+  "total_reports": 41,
   "reports": [
     {
       "report": {
@@ -10,6 +10,22 @@
         "action_status": "Open"
       },
       "report_class": "Electrical",
+      "classification": {
+        "class": "Electrical",
+        "confidence": 98.3,
+        "per_class": {
+          "Electrical": 98.3,
+          "Chemical/Gas Release": 1.0,
+          "Thermal/Burn": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Fall/Slip": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 1.0
+      },
       "extracted_entities": {
         "equipment": [
           "PANEL_WB07"
@@ -18,21 +34,87 @@
         "locations": [
           "Warehouse_WH01"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 87.0,
+            "unit": "87C",
+            "type": "temperature_c",
+            "raw": "87C"
+          },
+          {
+            "value": 7.0,
+            "unit": "revealed",
+            "type": "generic",
+            "raw": "07 revealed"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
+        "score": 25,
         "trajectory": "DECREASING",
-        "evidence": [],
+        "risk_level": "NORMAL",
+        "evidence": [
+          "Dangerous quantities detected: 87C"
+        ],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {
+          "Quantity Alert": 5
+        },
+        "quantities_detected": [
+          {
+            "value": 87.0,
+            "unit": "87C",
+            "type": "temperature_c",
+            "raw": "87C"
+          },
+          {
+            "value": 7.0,
+            "unit": "revealed",
+            "type": "generic",
+            "raw": "07 revealed"
+          }
+        ],
+        "dangerous_quantities": [
+          {
+            "value": 87.0,
+            "unit": "87C",
+            "type": "temperature_c",
+            "raw": "87C"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "The risk score of 25 for PANEL_WB07 is driven by a Quantity Alert due to dangerous quantities detected at 87C. Although the trajectory is decreasing and there are 0 related events, the safety officer should inspect PANEL_WB07 to confirm temperature stabilization and resolve the alert.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -43,29 +125,75 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 88.7,
+        "per_class": {
+          "Chemical/Gas Release": 88.7,
+          "Fall/Slip": 7.0,
+          "Electrical": 2.3,
+          "Cut/Abrasion": 1.0,
+          "Thermal/Burn": 0.7,
+          "Manual/Mechanical": 0.3,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 7.0
+      },
       "extracted_entities": {
         "equipment": [
           "SEPARATOR"
         ],
         "hazards": [],
         "locations": [
+          "UNIT_B",
           "Unit_C_Treatment"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 4,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
-        "trajectory": "DECREASING",
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "The SEPARATOR carries a moderate risk score of 40 due to a STABLE trajectory and 0 related events. With no active SIF pathway or recent incident reports, the unit is operating at a baseline risk level. Safety officers should continue routine monitoring and scheduled maintenance to ensure operational stability.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -76,6 +204,22 @@
         "action_status": "Closed"
       },
       "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 92.7,
+        "per_class": {
+          "Thermal/Burn": 92.7,
+          "Chemical/Gas Release": 5.7,
+          "Electrical": 1.0,
+          "Fall/Slip": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 5.7
+      },
       "extracted_entities": {
         "equipment": [
           "PIPELINE"
@@ -84,27 +228,63 @@
           "OIL_LEAK"
         ],
         "locations": [
-          "Unit_A_Processing"
+          "Unit_A_Processing",
+          "Unit_C_Treatment"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 20,
-        "trajectory": "DECREASING",
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
+          "1 related event(s)",
+          "Location recurrence",
           "SIF Pathway detected (Loss of Control)"
         ],
         "sif_category": "Loss of Control",
         "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Location Recurrence": 5,
           "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 20. Routine logging is sufficient.",
+      "llm_explanation": "The PIPELINE risk score of 40 is driven by the SIF Pathway for Loss of Control, Location Recurrence, and Semantic Similarity from 1 related event involving an H2S alarm. Given the urgent SIF pathway threat, immediate inspection and risk mitigation of the separator area pipeline are required to ensure safety.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -115,6 +295,22 @@
         "action_status": "Open"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 95.7,
+        "per_class": {
+          "Chemical/Gas Release": 95.7,
+          "Fall/Slip": 3.0,
+          "Electrical": 0.7,
+          "Mechanical/Crush": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 3.0
+      },
       "extracted_entities": {
         "equipment": [
           "PRODUCED WATER"
@@ -123,21 +319,87 @@
         "locations": [
           "Well_Pad_WP01"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 50.0,
+            "unit": "litres",
+            "type": "volume",
+            "raw": "50 litres"
+          },
+          {
+            "value": 50.0,
+            "unit": "litres",
+            "type": "generic",
+            "raw": "50 litres"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
+        "score": 25,
         "trajectory": "DECREASING",
-        "evidence": [],
+        "risk_level": "NORMAL",
+        "evidence": [
+          "Dangerous quantities detected: 50 litres"
+        ],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {
+          "Quantity Alert": 5
+        },
+        "quantities_detected": [
+          {
+            "value": 50.0,
+            "unit": "litres",
+            "type": "volume",
+            "raw": "50 litres"
+          },
+          {
+            "value": 50.0,
+            "unit": "litres",
+            "type": "generic",
+            "raw": "50 litres"
+          }
+        ],
+        "dangerous_quantities": [
+          {
+            "value": 50.0,
+            "unit": "litres",
+            "type": "volume",
+            "raw": "50 litres"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "Low risk for PRODUCED WATER. Routine monitoring recommended. Top contributors: Quantity Alert (+5). The precursor score is 25. No immediate action required.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -148,6 +410,22 @@
         "action_status": "Open"
       },
       "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 90.3,
+        "per_class": {
+          "Thermal/Burn": 90.3,
+          "Chemical/Gas Release": 6.0,
+          "Manual/Mechanical": 3.3,
+          "Fall/Slip": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 6.0
+      },
       "extracted_entities": {
         "equipment": [
           "COMPRESSOR"
@@ -157,22 +435,51 @@
           "Unit_B_Production"
         ],
         "severity": 3,
-        "urgency_score": 3
+        "urgency_score": 3,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
         "score": 33,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [],
         "sif_category": "None",
         "deltas": {
           "Urgency Score": 3
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 33. Routine logging is sufficient.",
+      "llm_explanation": "The risk score of 33 for the COMPRESSOR is driven by an Urgency Score of 3, despite having 0 related events and a DECREASING trajectory. With no SIF pathway detected, high-level urgency is not required. Continue standard inspection and routine maintenance on the COMPRESSOR to maintain this downward trend.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -183,41 +490,91 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 90.3,
+        "per_class": {
+          "Chemical/Gas Release": 90.3,
+          "Fall/Slip": 8.0,
+          "Electrical": 0.7,
+          "Manual/Mechanical": 0.3,
+          "Mechanical/Crush": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 8.0
+      },
       "extracted_entities": {
         "equipment": [
-          "PRODUCED WATER",
-          "TANK"
+          "TANK",
+          "PRODUCED WATER"
         ],
         "hazards": [],
         "locations": [
           "Effluent_Treatment_ET01"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 55,
+        "score": 50,
         "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
-          "1 related events",
-          "Corrective action unresolved",
+          "1 related event(s)",
+          "1 unresolved corrective action(s)",
           "Same equipment recurrence"
         ],
         "sif_category": "None",
         "deltas": {
-          "Frequency": 5,
-          "Recency": 10,
+          "Frequency": 0,
+          "Recency": 0,
           "Semantic Similarity": 5,
           "Unresolved Actions": 15,
           "Equipment Recurrence": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is elevating for PRODUCED WATER. We detected 1 related events recently. Top contributors: Unresolved Actions (+15), Recency (+10). The precursor score is 55. Monitor closely and consider preventive action.",
+      "llm_explanation": "The risk score of 50 for the produced water tank is driven by Unresolved Actions, Equipment Recurrence, and Semantic Similarity following a 50-litre produced water release. With 1 related event and a stable trajectory, the safety officer should promptly close the open corrective action to prevent recurring leaks on this equipment.",
       "interventions": [
         "Schedule maintenance check within 48 hours.",
         "Monitor area for further hazards."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:28:51.874007"
+      }
     },
     {
       "report": {
@@ -228,6 +585,22 @@
         "action_status": "Closed"
       },
       "report_class": "Cut/Abrasion",
+      "classification": {
+        "class": "Cut/Abrasion",
+        "confidence": 100.0,
+        "per_class": {
+          "Cut/Abrasion": 100.0,
+          "Chemical/Gas Release": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Mechanical/Crush",
+        "second_choice_confidence": 0.0
+      },
       "extracted_entities": {
         "equipment": [
           "PIPE"
@@ -238,21 +611,50 @@
         "locations": [
           "Laydown_Area_LA01"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
+        "score": 20,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "The risk score for the PIPE is a low 20 because the trajectory is decreasing with 0 related events and no active risk factors. No SIF pathway is detected, indicating currently stable and controlled conditions. Continue routine monitoring and standard preventative maintenance for this equipment as scheduled.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -260,9 +662,25 @@
         "date": "2024-01-10 10:00:00",
         "text": "bhai pump house mein floor bahut slippery hai.",
         "location": "Pump_House_PH01",
-        "action_status": "Open"
+        "action_status": "Closed"
       },
       "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 89.0,
+        "per_class": {
+          "Fall/Slip": 89.0,
+          "Chemical/Gas Release": 10.0,
+          "Electrical": 1.0,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 10.0
+      },
       "extracted_entities": {
         "equipment": [],
         "hazards": [
@@ -272,24 +690,58 @@
           "Pump_House_PH01"
         ],
         "severity": 2,
-        "urgency_score": 0
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
         "score": 30,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [
           "SIF Pathway detected (Exposure)"
         ],
         "sif_category": "Exposure",
         "deltas": {
           "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 30. Routine logging is sufficient.",
+      "llm_explanation": "The risk score of 30 is driven by a detected SIF Pathway for Exposure, despite having 0 related events and no specific equipment identified. Although the overall trajectory is decreasing, the high-severity pathway demands urgent action. Safety officers must immediately conduct a site check to verify safe conditions and prevent potential hazardous exposures.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:19.958401"
+      }
     },
     {
       "report": {
@@ -300,35 +752,86 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 95.0,
+        "per_class": {
+          "Chemical/Gas Release": 95.0,
+          "Fall/Slip": 4.0,
+          "Electrical": 0.3,
+          "Manual/Mechanical": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 4.0
+      },
       "extracted_entities": {
         "equipment": [
           "BUND"
         ],
         "hazards": [
-          "OIL_LEAK"
+          "OIL_LEAK",
+          "UEL"
         ],
         "locations": [
           "Fuel_Farm_FF01"
         ],
         "severity": 1,
-        "urgency_score": 0
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
         "score": 20,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [
           "SIF Pathway detected (Loss of Control)"
         ],
         "sif_category": "Loss of Control",
         "deltas": {
           "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 20. Routine logging is sufficient.",
+      "llm_explanation": "The risk score of 20 is driven by the detected SIF Pathway for Loss of Control involving the BUND equipment, despite having 0 related events and a decreasing trajectory. Because a SIF Pathway is present, urgent action is required to inspect the BUND immediately and verify secondary containment integrity.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:23.628423"
+      }
     },
     {
       "report": {
@@ -339,48 +842,97 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 90.0,
+        "per_class": {
+          "Chemical/Gas Release": 90.0,
+          "Fall/Slip": 5.3,
+          "Electrical": 1.7,
+          "Cut/Abrasion": 1.0,
+          "Manual/Mechanical": 1.0,
+          "Mechanical/Crush": 0.7,
+          "Thermal/Burn": 0.3
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 5.3
+      },
       "extracted_entities": {
         "equipment": [
           "PIPELINE"
         ],
         "hazards": [
-          "OIL_LEAK"
+          "OIL_LEAK",
+          "UEL"
         ],
         "locations": [
           "Fuel_Farm_FF01"
         ],
         "severity": 2,
-        "urgency_score": 0
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 85,
-        "trajectory": "ESCALATING",
+        "score": 65,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
-          "2 related events",
-          "Severity increasing",
+          "2 related event(s)",
+          "Severity escalating (1 -> 2)",
           "Same equipment recurrence",
           "Location recurrence",
           "SIF Pathway detected (Loss of Control)"
         ],
         "sif_category": "Loss of Control",
         "deltas": {
-          "Frequency": 10,
-          "Recency": 10,
+          "Frequency": 0,
+          "Recency": 0,
           "Severity Trend": 15,
           "Semantic Similarity": 5,
           "Equipment Recurrence": 10,
           "Location Recurrence": 5,
           "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Why is PIPELINE high risk?\n\n2 related safety events have been recorded. Multiple reports involve the exact same equipment. Reported severity has escalated significantly. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 85. Immediate intervention required.",
+      "llm_explanation": "The risk score of 65 is driven by an escalating Severity Trend and Equipment Recurrence across two PIPELINE events, involving a diesel leak and hot oil contact during flushing. A Loss of Control SIF Pathway was detected, requiring urgent safety intervention and immediate review of pipeline flushing controls.",
       "interventions": [
-        "Inspect PIPELINE immediately.",
-        "Restrict access to Fuel_Farm_FF01.",
-        "Verify floor contamination and clean up.",
-        "Close any previous unresolved corrective actions."
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
       ],
-      "is_precursor": true
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:27.094872"
+      }
     },
     {
       "report": {
@@ -388,32 +940,83 @@
         "date": "2024-01-14 03:00:00",
         "text": "Monsoon rain caused flooding in chemical storage CS-01.",
         "location": "Chemical_Storage_CS01",
-        "action_status": "Open"
+        "action_status": "Closed"
       },
       "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 90.0,
+        "per_class": {
+          "Fall/Slip": 90.0,
+          "Chemical/Gas Release": 9.3,
+          "Electrical": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 9.3
+      },
       "extracted_entities": {
         "equipment": [],
         "hazards": [
-          "CHEMICAL_HAZARD"
+          "CHEMICAL_HAZARD",
+          "STRAIN"
         ],
         "locations": [
           "Chemical_Storage_CS01"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
+        "score": 20,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "The risk score is 20 due to a DECREASING trajectory with 0 related events and no SIF pathway detected. No specific equipment or risk factors were identified in the recent data. The safety officer should continue standard monitoring and maintain routine safety protocols.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:30.543248"
+      }
     },
     {
       "report": {
@@ -421,9 +1024,25 @@
         "date": "2024-01-16 21:00:00",
         "text": "Emergency lighting failure during night shift in warehouse WH-02.",
         "location": "Warehouse_WH02",
-        "action_status": "Open"
+        "action_status": "Closed"
       },
       "report_class": "Electrical",
+      "classification": {
+        "class": "Electrical",
+        "confidence": 90.0,
+        "per_class": {
+          "Electrical": 90.0,
+          "Chemical/Gas Release": 5.7,
+          "Fall/Slip": 1.7,
+          "Thermal/Burn": 1.7,
+          "Manual/Mechanical": 0.7,
+          "Mechanical/Crush": 0.3,
+          "Cut/Abrasion": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 5.7
+      },
       "extracted_entities": {
         "equipment": [],
         "hazards": [],
@@ -431,37 +1050,69 @@
           "Warehouse_WH01",
           "Warehouse_WH02"
         ],
-        "severity": 3,
-        "urgency_score": 3
+        "severity": 2,
+        "urgency_score": 3,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": true,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 88,
-        "trajectory": "ESCALATING",
+        "score": 56,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
-          "1 related events",
-          "Severity increasing",
-          "Corrective action unresolved",
-          "Location recurrence"
+          "1 related event(s)",
+          "1 unresolved corrective action(s)",
+          "Location recurrence",
+          "Night shift incident (higher statistical risk)"
         ],
         "sif_category": "None",
         "deltas": {
-          "Frequency": 5,
-          "Recency": 10,
-          "Severity Trend": 15,
+          "Frequency": 0,
+          "Recency": 0,
           "Semantic Similarity": 5,
           "Unresolved Actions": 15,
           "Location Recurrence": 5,
-          "Urgency Score": 3
+          "Urgency Score": 3,
+          "Night Shift": 8
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": true,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Why is the area high risk?\n\n1 related safety events have been recorded. Reported severity has escalated significantly. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 88. Immediate intervention required.",
+      "llm_explanation": "Risk is elevating for the area. We detected 1 related events recently. Top contributors: Unresolved Actions (+15), Night Shift (+8). The precursor score is 56. Monitor closely and consider preventive action.",
       "interventions": [
-        "Inspect the equipment immediately.",
-        "Restrict access to Warehouse_WH01, Warehouse_WH02.",
-        "Verify floor contamination and clean up.",
-        "Close any previous unresolved corrective actions."
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
       ],
-      "is_precursor": true
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:36.673887"
+      }
     },
     {
       "report": {
@@ -472,29 +1123,89 @@
         "action_status": "Closed"
       },
       "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 90.7,
+        "per_class": {
+          "Fall/Slip": 90.7,
+          "Chemical/Gas Release": 6.0,
+          "Electrical": 1.7,
+          "Thermal/Burn": 1.3,
+          "Manual/Mechanical": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 6.0
+      },
       "extracted_entities": {
         "equipment": [
+          "WORKOVER",
           "HARNESS"
         ],
         "hazards": [],
         "locations": [
           "Scaffold_Tower_T3"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 3.0,
+            "unit": "WITHOUT",
+            "type": "generic",
+            "raw": "3 WITHOUT"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 10,
+        "score": 20,
         "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
         "evidence": [],
         "sif_category": "None",
-        "deltas": {}
+        "deltas": {},
+        "quantities_detected": [
+          {
+            "value": 3.0,
+            "unit": "WITHOUT",
+            "type": "generic",
+            "raw": "3 WITHOUT"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
       },
-      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 10. Routine logging is sufficient.",
+      "llm_explanation": "The risk score is 20 for workover and harness equipment due to 0 related events and a decreasing trajectory. No SIF pathway is detected, keeping the immediate operational severity low. The safety officer should maintain routine harness inspections and continue standard workover monitoring.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -505,44 +1216,89 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 95.0,
+        "per_class": {
+          "Chemical/Gas Release": 95.0,
+          "Fall/Slip": 4.0,
+          "Electrical": 0.3,
+          "Manual/Mechanical": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 4.0
+      },
       "extracted_entities": {
         "equipment": [
           "BUND"
         ],
         "hazards": [
-          "OIL_LEAK"
+          "OIL_LEAK",
+          "UEL"
         ],
         "locations": [
           "Fuel_Farm_FF01"
         ],
         "severity": 1,
-        "urgency_score": 0
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 60,
+        "score": 40,
         "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
-          "2 related events",
+          "2 related event(s)",
           "Same equipment recurrence",
           "Location recurrence",
           "SIF Pathway detected (Loss of Control)"
         ],
         "sif_category": "Loss of Control",
         "deltas": {
-          "Frequency": 10,
-          "Recency": 10,
+          "Frequency": 0,
+          "Recency": 0,
           "Semantic Similarity": 5,
           "Equipment Recurrence": 10,
           "Location Recurrence": 5,
           "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is elevating for BUND. We detected 2 related events recently. Top contributors: Frequency (+10), Recency (+10). The precursor score is 60. Monitor closely and consider preventive action.",
+      "llm_explanation": "The risk score of 40 stems from Equipment Recurrence, Location Recurrence, and Semantic Similarity across two recurring diesel spill events at the fuel farm BUND. Urgent action is required due to the detected Loss of Control SIF Pathway; immediately inspect fuel farm FF-01 and verify secondary containment integrity.",
       "interventions": [
-        "Schedule maintenance check within 48 hours.",
-        "Monitor area for further hazards."
+        "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     },
     {
       "report": {
@@ -550,9 +1306,25 @@
         "date": "2024-01-24 08:00:00",
         "text": "Compressor C-01 vibration 4.5 mm/s.",
         "location": "Unit_B_Production",
-        "action_status": "Open"
+        "action_status": "Closed"
       },
       "report_class": "Manual/Mechanical",
+      "classification": {
+        "class": "Manual/Mechanical",
+        "confidence": 100.0,
+        "per_class": {
+          "Manual/Mechanical": 100.0,
+          "Chemical/Gas Release": 0.0,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Thermal/Burn",
+        "second_choice_confidence": 0.0
+      },
       "extracted_entities": {
         "equipment": [
           "COMPRESSOR"
@@ -563,34 +1335,115 @@
         "locations": [
           "Unit_B_Production"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          },
+          {
+            "value": 1.0,
+            "unit": "vibration",
+            "type": "generic",
+            "raw": "01 vibration"
+          },
+          {
+            "value": 4.5,
+            "unit": "mm",
+            "type": "generic",
+            "raw": "4.5 mm"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
         "score": 60,
         "trajectory": "STABLE",
+        "risk_level": "WARNING",
         "evidence": [
-          "1 related events",
-          "Corrective action unresolved",
+          "1 related event(s)",
+          "1 unresolved corrective action(s)",
           "Same equipment recurrence",
-          "Location recurrence"
+          "Location recurrence",
+          "Dangerous quantities detected: 4.5 mm/s"
         ],
         "sif_category": "None",
         "deltas": {
-          "Frequency": 5,
-          "Recency": 10,
+          "Frequency": 0,
+          "Recency": 0,
           "Semantic Similarity": 5,
           "Unresolved Actions": 15,
           "Equipment Recurrence": 10,
-          "Location Recurrence": 5
+          "Location Recurrence": 5,
+          "Quantity Alert": 5
+        },
+        "quantities_detected": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          },
+          {
+            "value": 1.0,
+            "unit": "vibration",
+            "type": "generic",
+            "raw": "01 vibration"
+          },
+          {
+            "value": 4.5,
+            "unit": "mm",
+            "type": "generic",
+            "raw": "4.5 mm"
+          }
+        ],
+        "dangerous_quantities": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is elevating for COMPRESSOR. We detected 1 related events recently. Top contributors: Unresolved Actions (+15), Recency (+10). The precursor score is 60. Monitor closely and consider preventive action.",
+      "llm_explanation": "Risk is elevating for COMPRESSOR. We detected 1 related events recently. Top contributors: Unresolved Actions (+15), Equipment Recurrence (+10). The precursor score is 60. Monitor closely and consider preventive action.",
       "interventions": [
         "Schedule maintenance check within 48 hours.",
         "Monitor area for further hazards."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:36:49.995365"
+      }
     },
     {
       "report": {
@@ -601,39 +1454,2723 @@
         "action_status": "Closed"
       },
       "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 88.7,
+        "per_class": {
+          "Chemical/Gas Release": 88.7,
+          "Fall/Slip": 7.0,
+          "Electrical": 2.3,
+          "Cut/Abrasion": 1.0,
+          "Thermal/Burn": 0.7,
+          "Manual/Mechanical": 0.3,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 7.0
+      },
       "extracted_entities": {
         "equipment": [
           "SEPARATOR"
         ],
         "hazards": [],
         "locations": [
+          "UNIT_B",
           "Unit_C_Treatment"
         ],
-        "severity": 1,
-        "urgency_score": 0
+        "severity": 4,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
       },
       "risk_data": {
-        "score": 45,
-        "trajectory": "STABLE",
+        "score": 75,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
         "evidence": [
-          "1 related events",
+          "2 related event(s)",
+          "Severity escalating (2 -> 4)",
           "Same equipment recurrence",
           "Location recurrence"
         ],
         "sif_category": "None",
         "deltas": {
-          "Frequency": 5,
-          "Recency": 10,
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 15,
           "Semantic Similarity": 5,
           "Equipment Recurrence": 10,
           "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
         }
       },
-      "llm_explanation": "Risk is elevating for SEPARATOR. We detected 1 related events recently. Top contributors: Recency (+10), Equipment Recurrence (+10). The precursor score is 45. Monitor closely and consider preventive action.",
+      "llm_explanation": "Why is SEPARATOR high risk?\n\n2 related safety events have been recorded. Multiple reports involve the exact same equipment. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 75. Immediate intervention required.",
+      "interventions": [
+        "Inspect SEPARATOR immediately.",
+        "Restrict access to UNIT_B, Unit_C_Treatment.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-017",
+        "date": "2024-01-25 10:00:00",
+        "text": "Third party contractor cut finger handling rusty pipe.",
+        "location": "Laydown_Area_LA01",
+        "action_status": "Closed"
+      },
+      "report_class": "Cut/Abrasion",
+      "classification": {
+        "class": "Cut/Abrasion",
+        "confidence": 100.0,
+        "per_class": {
+          "Cut/Abrasion": 100.0,
+          "Chemical/Gas Release": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Mechanical/Crush",
+        "second_choice_confidence": 0.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PIPE"
+        ],
+        "hazards": [
+          "CUT"
+        ],
+        "locations": [
+          "Laydown_Area_LA01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "1 related event(s)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PIPE. We detected 1 related events recently. Top contributors: Equipment Recurrence (+10), Semantic Similarity (+5). The precursor score is 40. Monitor closely and consider preventive action.",
       "interventions": [
         "Log report for routine review."
       ],
-      "is_precursor": false
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:37:05.589851"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-018",
+        "date": "2024-01-26 03:00:00",
+        "text": "panel WB-07 hot smell. night shift. electrician called",
+        "location": "Warehouse_WH01",
+        "action_status": "Open"
+      },
+      "report_class": "Electrical",
+      "classification": {
+        "class": "Electrical",
+        "confidence": 98.3,
+        "per_class": {
+          "Electrical": 98.3,
+          "Thermal/Burn": 1.7,
+          "Chemical/Gas Release": 0.0,
+          "Cut/Abrasion": 0.0,
+          "Fall/Slip": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Thermal/Burn",
+        "second_choice_confidence": 1.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PANEL_WB07"
+        ],
+        "hazards": [
+          "ELECTRICAL_HAZARD"
+        ],
+        "locations": [
+          "Warehouse_WH01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 7.0,
+            "unit": "hot",
+            "type": "generic",
+            "raw": "07 hot"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": true,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 83,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "2 related event(s)",
+          "2 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Energy Release)",
+          "Night shift incident (higher statistical risk)"
+        ],
+        "sif_category": "Energy Release",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 15,
+          "Night Shift": 8
+        },
+        "quantities_detected": [
+          {
+            "value": 7.0,
+            "unit": "hot",
+            "type": "generic",
+            "raw": "07 hot"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": true,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is PANEL_WB07 high risk?\n\n2 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Energy Release) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 83. Immediate intervention required.",
+      "interventions": [
+        "Inspect PANEL_WB07 immediately.",
+        "Restrict access to Warehouse_WH01.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions.",
+        "Consider additional night-shift supervision."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-019",
+        "date": "2024-01-28 16:00:00",
+        "text": "Steam leak from valve V-203 during pigging. Minor steam burn. First aid applied.",
+        "location": "Pipe_Rack_PR01",
+        "action_status": "Closed"
+      },
+      "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 95.0,
+        "per_class": {
+          "Thermal/Burn": 95.0,
+          "Chemical/Gas Release": 4.7,
+          "Fall/Slip": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 4.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PIGGING",
+          "VALVE"
+        ],
+        "hazards": [
+          "OIL_LEAK",
+          "THERMAL_HAZARD"
+        ],
+        "locations": [
+          "Pipe_Rack_PR01"
+        ],
+        "severity": 3,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 203.0,
+            "unit": "during",
+            "type": "generic",
+            "raw": "203 during"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [
+          {
+            "value": 203.0,
+            "unit": "during",
+            "type": "generic",
+            "raw": "203 during"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PIGGING. We detected 0 related events recently. Top contributors: SIF Pathway (+10). The precursor score is 40. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:37:17.721387"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-020",
+        "date": "2024-01-31 07:00:00",
+        "text": "Worker slipped near P-104. Oil spreading.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 77.0,
+        "per_class": {
+          "Fall/Slip": 77.0,
+          "Chemical/Gas Release": 18.7,
+          "Electrical": 2.3,
+          "Mechanical/Crush": 1.3,
+          "Thermal/Burn": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 18.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PUMP_104",
+          "WORKOVER"
+        ],
+        "hazards": [
+          "SPRAIN",
+          "OIL_LEAK",
+          "SLIP_HAZARD"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 55,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "2 related event(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PUMP_104. We detected 2 related events recently. Top contributors: Equipment Recurrence (+10), SIF Pathway (+10). The precursor score is 55. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:37:19.970575"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-021",
+        "date": "2024-02-02 19:00:00",
+        "text": "Compressor C-01 vibration 4.5 mm/s.",
+        "location": "Unit_B_Production",
+        "action_status": "Closed"
+      },
+      "report_class": "Manual/Mechanical",
+      "classification": {
+        "class": "Manual/Mechanical",
+        "confidence": 100.0,
+        "per_class": {
+          "Manual/Mechanical": 100.0,
+          "Chemical/Gas Release": 0.0,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Thermal/Burn",
+        "second_choice_confidence": 0.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "COMPRESSOR"
+        ],
+        "hazards": [
+          "VIBRATION_HAZARD"
+        ],
+        "locations": [
+          "Unit_B_Production"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          },
+          {
+            "value": 1.0,
+            "unit": "vibration",
+            "type": "generic",
+            "raw": "01 vibration"
+          },
+          {
+            "value": 4.5,
+            "unit": "mm",
+            "type": "generic",
+            "raw": "4.5 mm"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 65,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "2 related event(s)",
+          "2 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "Dangerous quantities detected: 4.5 mm/s"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "Quantity Alert": 5
+        },
+        "quantities_detected": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          },
+          {
+            "value": 1.0,
+            "unit": "vibration",
+            "type": "generic",
+            "raw": "01 vibration"
+          },
+          {
+            "value": 4.5,
+            "unit": "mm",
+            "type": "generic",
+            "raw": "4.5 mm"
+          }
+        ],
+        "dangerous_quantities": [
+          {
+            "value": 4.5,
+            "unit": "4.5 mm/s",
+            "type": "vibration_mm_s",
+            "raw": "4.5 mm/s"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for COMPRESSOR. We detected 2 related events recently. Top contributors: Unresolved Actions (+15), Equipment Recurrence (+10). The precursor score is 65. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-06T23:37:21.438468"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-022",
+        "date": "2024-02-03 11:00:00",
+        "text": "Pipeline rupture caused hydrocarbon release AND fire.",
+        "location": "Gas_Processing_GP01",
+        "action_status": "Open"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 93.3,
+        "per_class": {
+          "Chemical/Gas Release": 93.3,
+          "Fall/Slip": 3.0,
+          "Thermal/Burn": 3.0,
+          "Electrical": 0.3,
+          "Mechanical/Crush": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 3.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PIPELINE"
+        ],
+        "hazards": [
+          "HYDROCARBON RELEASE",
+          "FIRE_HAZARD"
+        ],
+        "locations": [
+          "Gas_Processing_GP01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 55,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "2 related event(s)",
+          "Same equipment recurrence",
+          "SIF Pathway detected (Energy Release)"
+        ],
+        "sif_category": "Energy Release",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "SIF Pathway": 15
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PIPELINE. We detected 2 related events recently. Top contributors: SIF Pathway (+15), Equipment Recurrence (+10). The precursor score is 55. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-023",
+        "date": "2024-02-03 16:00:00",
+        "text": "Hot surface contact during valve maintenance.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 98.0,
+        "per_class": {
+          "Thermal/Burn": 98.0,
+          "Chemical/Gas Release": 1.3,
+          "Electrical": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Fall/Slip": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 1.3
+      },
+      "extracted_entities": {
+        "equipment": [
+          "VALVE"
+        ],
+        "hazards": [],
+        "locations": [
+          "Maintenance_Shop_MS01",
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 60,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "3 related event(s)",
+          "1 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for VALVE. We detected 3 related events recently. Top contributors: Unresolved Actions (+15), Equipment Recurrence (+10). The precursor score is 60. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-024",
+        "date": "2024-02-05 02:00:00",
+        "text": "Grease gun released unexpectedly at compressor C-01.",
+        "location": "Unit_B_Production",
+        "action_status": "Closed"
+      },
+      "report_class": "Manual/Mechanical",
+      "classification": {
+        "class": "Manual/Mechanical",
+        "confidence": 99.0,
+        "per_class": {
+          "Manual/Mechanical": 99.0,
+          "Chemical/Gas Release": 1.0,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 1.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "COMPRESSOR"
+        ],
+        "hazards": [],
+        "locations": [
+          "Unit_B_Production"
+        ],
+        "severity": 1,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 45,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "3 related event(s)",
+          "3 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for COMPRESSOR. We detected 3 related events recently. Top contributors: Unresolved Actions (+15), Equipment Recurrence (+10). The precursor score is 45. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Escalated to HSE",
+        "timestamp": "2026-09-06T23:45:04.432276"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-025",
+        "date": "2024-02-06 09:00:00",
+        "text": "Scaffold guardrail loose on Tower 3. Repaired.",
+        "location": "Scaffold_Tower_T3",
+        "action_status": "Closed"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 95.3,
+        "per_class": {
+          "Fall/Slip": 95.3,
+          "Chemical/Gas Release": 3.3,
+          "Electrical": 0.7,
+          "Thermal/Burn": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 3.3
+      },
+      "extracted_entities": {
+        "equipment": [
+          "GUARDRAIL",
+          "SCAFFOLD"
+        ],
+        "hazards": [],
+        "locations": [
+          "Scaffold_Tower_T3"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 30,
+        "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
+        "evidence": [
+          "1 related event(s)",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 30. Routine logging is sufficient.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-026",
+        "date": "2024-02-07 10:00:00",
+        "text": "P-104 seal failure worsening. Oil pool 2 sq metres.",
+        "location": "Unit_A_Processing",
+        "action_status": "Open"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 74.3,
+        "per_class": {
+          "Fall/Slip": 74.3,
+          "Chemical/Gas Release": 24.0,
+          "Thermal/Burn": 1.7,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 24.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PUMP_104",
+          "SEAL"
+        ],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 3,
+        "urgency_score": 1,
+        "quantities": [
+          {
+            "value": 104.0,
+            "unit": "seal",
+            "type": "generic",
+            "raw": "104 seal"
+          },
+          {
+            "value": 2.0,
+            "unit": "sq",
+            "type": "generic",
+            "raw": "2 sq"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 91,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "3 related event(s)",
+          "Severity escalating (2 -> 3)",
+          "1 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 15,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10,
+          "Urgency Score": 1
+        },
+        "quantities_detected": [
+          {
+            "value": 104.0,
+            "unit": "seal",
+            "type": "generic",
+            "raw": "104 seal"
+          },
+          {
+            "value": 2.0,
+            "unit": "sq",
+            "type": "generic",
+            "raw": "2 sq"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is PUMP_104 high risk?\n\n3 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 91. Immediate intervention required.",
+      "interventions": [
+        "Inspect PUMP_104, SEAL immediately.",
+        "Restrict access to Unit_A_Processing.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-027",
+        "date": "2024-02-08 23:00:00",
+        "text": "P-104 seepage continued. Oil stain 30cm. Seal inspection.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 90.0,
+        "per_class": {
+          "Chemical/Gas Release": 90.0,
+          "Fall/Slip": 8.0,
+          "Thermal/Burn": 2.0,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 8.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PUMP_104",
+          "SEAL"
+        ],
+        "hazards": [
+          "OIL_LEAK",
+          "STRAIN"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 30.0,
+            "unit": "30c",
+            "type": "temperature_c",
+            "raw": "30c"
+          },
+          {
+            "value": 104.0,
+            "unit": "seepage",
+            "type": "generic",
+            "raw": "104 seepage"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 77,
+        "trajectory": "STABLE",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "4 related event(s)",
+          "2 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)",
+          "3 different equipment types showing issues \u2014 possible systemic degradation"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10,
+          "Cross-Equipment": 12
+        },
+        "quantities_detected": [
+          {
+            "value": 30.0,
+            "unit": "30c",
+            "type": "temperature_c",
+            "raw": "30c"
+          },
+          {
+            "value": 104.0,
+            "unit": "seepage",
+            "type": "generic",
+            "raw": "104 seepage"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is PUMP_104 high risk?\n\n4 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. These combined signals caused the precursor score to rise to 77. Immediate intervention required.",
+      "interventions": [
+        "Inspect PUMP_104, SEAL immediately.",
+        "Restrict access to Unit_A_Processing.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Escalated to HSE",
+        "timestamp": "2026-09-06T23:45:20.961578"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-028",
+        "date": "2024-02-10 15:00:00",
+        "text": "Welding slag ignited insulation on adjacent pipe.",
+        "location": "Maintenance_Shop_MS01",
+        "action_status": "Closed"
+      },
+      "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 91.7,
+        "per_class": {
+          "Thermal/Burn": 91.7,
+          "Chemical/Gas Release": 4.3,
+          "Fall/Slip": 2.0,
+          "Cut/Abrasion": 1.3,
+          "Electrical": 0.7,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 4.3
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PIPE"
+        ],
+        "hazards": [],
+        "locations": [
+          "Maintenance_Shop_MS01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 45,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "3 related event(s)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PIPE. We detected 3 related events recently. Top contributors: Equipment Recurrence (+10), Severity Trend (+5). The precursor score is 45. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-029",
+        "date": "2024-02-13 09:00:00",
+        "text": "Scaffold guardrail loose on Tower Unit 3 at 8 metres. Repaired immediately.",
+        "location": "Scaffold_Tower_T3",
+        "action_status": "Closed"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 96.0,
+        "per_class": {
+          "Fall/Slip": 96.0,
+          "Chemical/Gas Release": 3.0,
+          "Thermal/Burn": 1.0,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 3.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "GUARDRAIL",
+          "SCAFFOLD"
+        ],
+        "hazards": [],
+        "locations": [
+          "Unit_C_Treatment",
+          "Scaffold_Tower_T3"
+        ],
+        "severity": 4,
+        "urgency_score": 3,
+        "quantities": [
+          {
+            "value": 8.0,
+            "unit": "metres",
+            "type": "distance",
+            "raw": "8 metres"
+          },
+          {
+            "value": 3.0,
+            "unit": "at",
+            "type": "generic",
+            "raw": "3 at"
+          },
+          {
+            "value": 8.0,
+            "unit": "metres",
+            "type": "generic",
+            "raw": "8 metres"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 90,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "5 related event(s)",
+          "Severity escalating (2 -> 4)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "3 different equipment types showing issues \u2014 possible systemic degradation"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 15,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "Urgency Score": 3,
+          "Cross-Equipment": 12
+        },
+        "quantities_detected": [
+          {
+            "value": 8.0,
+            "unit": "metres",
+            "type": "distance",
+            "raw": "8 metres"
+          },
+          {
+            "value": 3.0,
+            "unit": "at",
+            "type": "generic",
+            "raw": "3 at"
+          },
+          {
+            "value": 8.0,
+            "unit": "metres",
+            "type": "generic",
+            "raw": "8 metres"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is GUARDRAIL high risk?\n\n5 related safety events have been recorded. Multiple reports involve the exact same equipment. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 90. Immediate intervention required.",
+      "interventions": [
+        "Inspect GUARDRAIL, SCAFFOLD immediately.",
+        "Restrict access to Unit_C_Treatment, Scaffold_Tower_T3.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Escalated to HSE",
+        "timestamp": "2026-09-07T00:05:17.699404"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-030",
+        "date": "2024-02-13 20:00:00",
+        "text": "P-104 leak",
+        "location": "Unit_A_Processing",
+        "action_status": "Open"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 96.3,
+        "per_class": {
+          "Chemical/Gas Release": 96.3,
+          "Fall/Slip": 3.7,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 3.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PUMP_104"
+        ],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 104.0,
+            "unit": "leak",
+            "type": "generic",
+            "raw": "104 leak"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 70,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "5 related event(s)",
+          "3 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [
+          {
+            "value": 104.0,
+            "unit": "leak",
+            "type": "generic",
+            "raw": "104 leak"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is PUMP_104 high risk?\n\n5 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 70. Immediate intervention required.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-031",
+        "date": "2024-02-15 16:00:00",
+        "text": "forklift wala loading bay mein almost hit kar diya pedestrian ko.",
+        "location": "Loading_Bay_LB01",
+        "action_status": "Open"
+      },
+      "report_class": "Mechanical/Crush",
+      "classification": {
+        "class": "Mechanical/Crush",
+        "confidence": 99.0,
+        "per_class": {
+          "Mechanical/Crush": 99.0,
+          "Chemical/Gas Release": 0.7,
+          "Fall/Slip": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 0.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "FORKLIFT"
+        ],
+        "hazards": [],
+        "locations": [
+          "Loading_Bay_LB01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 20,
+        "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
+        "evidence": [],
+        "sif_category": "None",
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 20. Routine logging is sufficient.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-032",
+        "date": "2024-02-18 12:00:00",
+        "text": "arc flash switchgear. PPE saved me",
+        "location": "Substation_SS01",
+        "action_status": "Closed"
+      },
+      "report_class": "Electrical",
+      "classification": {
+        "class": "Electrical",
+        "confidence": 83.7,
+        "per_class": {
+          "Electrical": 83.7,
+          "Chemical/Gas Release": 13.7,
+          "Thermal/Burn": 1.7,
+          "Fall/Slip": 1.0,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 13.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "SWITCHGEAR"
+        ],
+        "hazards": [
+          "ARC FLASH"
+        ],
+        "locations": [
+          "SWITCHYARD",
+          "Substation_SS01"
+        ],
+        "severity": 4,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [],
+        "sif_category": "None",
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for SWITCHGEAR. We detected 0 related events recently. The precursor score is 40. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Escalated to HSE",
+        "timestamp": "2026-09-07T00:31:59.887123"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-033",
+        "date": "2024-02-18 23:00:00",
+        "text": "Hot oil contact during pipeline flushing at Unit A. Full PPE.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 92.7,
+        "per_class": {
+          "Thermal/Burn": 92.7,
+          "Chemical/Gas Release": 5.7,
+          "Electrical": 1.0,
+          "Fall/Slip": 0.7,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 5.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PIPELINE"
+        ],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "Unit_A_Processing",
+          "Unit_C_Treatment"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 70,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "11 related event(s)",
+          "6 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is PIPELINE high risk?\n\n11 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 70. Immediate intervention required.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-034",
+        "date": "2024-02-20 02:00:00",
+        "text": "p104 leak again. cleaned area. need seal asap",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 70.3,
+        "per_class": {
+          "Fall/Slip": 70.3,
+          "Chemical/Gas Release": 27.0,
+          "Electrical": 1.7,
+          "Cut/Abrasion": 1.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0,
+          "Thermal/Burn": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 27.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "P104",
+          "SEAL"
+        ],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "UNIT_B",
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 104.0,
+            "unit": "leak",
+            "type": "generic",
+            "raw": "104 leak"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 70,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "9 related event(s)",
+          "4 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [
+          {
+            "value": 104.0,
+            "unit": "leak",
+            "type": "generic",
+            "raw": "104 leak"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is P104 high risk?\n\n9 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 70. Immediate intervention required.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Escalated to HSE",
+        "timestamp": "2026-09-07T00:32:19.882527"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-035",
+        "date": "2024-02-21 12:00:00",
+        "text": "hammer ka handle toot gaya use karte waqt.",
+        "location": "Tool_Room_TR01",
+        "action_status": "Closed"
+      },
+      "report_class": "Manual/Mechanical",
+      "classification": {
+        "class": "Manual/Mechanical",
+        "confidence": 99.3,
+        "per_class": {
+          "Manual/Mechanical": 99.3,
+          "Chemical/Gas Release": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0,
+          "Fall/Slip": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Thermal/Burn",
+        "second_choice_confidence": 0.3
+      },
+      "extracted_entities": {
+        "equipment": [],
+        "hazards": [],
+        "locations": [
+          "Tool_Room_TR01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 20,
+        "trajectory": "DECREASING",
+        "risk_level": "NORMAL",
+        "evidence": [],
+        "sif_category": "None",
+        "deltas": {},
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is low.\n\nThis appears to be an isolated incident with a precursor score of 20. Routine logging is sufficient.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-036",
+        "date": "2024-02-22 23:00:00",
+        "text": "hot oil splash flushing. PPE worn",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Thermal/Burn",
+      "classification": {
+        "class": "Thermal/Burn",
+        "confidence": 92.7,
+        "per_class": {
+          "Thermal/Burn": 92.7,
+          "Chemical/Gas Release": 6.0,
+          "Fall/Slip": 1.0,
+          "Electrical": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 6.0
+      },
+      "extracted_entities": {
+        "equipment": [],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 60,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "8 related event(s)",
+          "2 unresolved corrective action(s)",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for the area. We detected 8 related events recently. Top contributors: Unresolved Actions (+15), SIF Pathway (+10). The precursor score is 60. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-07T01:54:24.783156"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-037",
+        "date": "2024-02-23 13:00:00",
+        "text": "oil on floor near pump house. slipped but ok",
+        "location": "Pump_House_PH01",
+        "action_status": "Closed"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 73.0,
+        "per_class": {
+          "Chemical/Gas Release": 73.0,
+          "Fall/Slip": 24.7,
+          "Thermal/Burn": 1.7,
+          "Manual/Mechanical": 0.3,
+          "Mechanical/Crush": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Electrical": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 24.7
+      },
+      "extracted_entities": {
+        "equipment": [],
+        "hazards": [
+          "OIL_LEAK",
+          "SLIP_HAZARD"
+        ],
+        "locations": [
+          "Pump_House_PH01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 45,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "2 related event(s)",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "The risk score of 45 is driven by 2 related events reporting slippery floors and spreading oil near pump P-104. Key risk factors include SIF Pathway, Location Recurrence, Severity Trend, and Semantic Similarity. Urgent cleanup and inspection of P-104 are required immediately to address this Loss of Control hazard.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-038",
+        "date": "2024-02-26 11:00:00",
+        "text": "chemical storage mein drum tip ho gaya. bund mein contain ho gaya.",
+        "location": "Chemical_Storage_CS01",
+        "action_status": "Closed"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 76.3,
+        "per_class": {
+          "Chemical/Gas Release": 76.3,
+          "Fall/Slip": 12.7,
+          "Thermal/Burn": 6.3,
+          "Electrical": 3.0,
+          "Cut/Abrasion": 1.7,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 12.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "BUND"
+        ],
+        "hazards": [
+          "CHEMICAL_HAZARD"
+        ],
+        "locations": [
+          "Chemical_Storage_CS01"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 55,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "3 related event(s)",
+          "Severity escalating (1 -> 2)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 15,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for BUND. We detected 3 related events recently. Top contributors: Severity Trend (+15), Equipment Recurrence (+10). The precursor score is 55. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "hinglish",
+        "is_multilingual": true,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-039",
+        "date": "2024-02-28 07:00:00",
+        "text": "P-104 ka seal toot gaya hai. oil gir raha hai. pump house mein cleaning kar diya.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 76.3,
+        "per_class": {
+          "Chemical/Gas Release": 76.3,
+          "Fall/Slip": 14.3,
+          "Manual/Mechanical": 6.7,
+          "Electrical": 1.3,
+          "Mechanical/Crush": 0.7,
+          "Thermal/Burn": 0.7,
+          "Cut/Abrasion": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 14.3
+      },
+      "extracted_entities": {
+        "equipment": [
+          "SEAL",
+          "PUMP_104"
+        ],
+        "hazards": [
+          "OIL_LEAK"
+        ],
+        "locations": [
+          "Pump_House_PH01",
+          "Unit_A_Processing"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 104.0,
+            "unit": "ka",
+            "type": "generic",
+            "raw": "104 ka"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 82,
+        "trajectory": "ESCALATING",
+        "risk_level": "CRITICAL",
+        "evidence": [
+          "13 related event(s)",
+          "2 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)",
+          "3 different equipment types showing issues \u2014 possible systemic degradation"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Severity Trend": 5,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10,
+          "Cross-Equipment": 12
+        },
+        "quantities_detected": [
+          {
+            "value": 104.0,
+            "unit": "ka",
+            "type": "generic",
+            "raw": "104 ka"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Why is SEAL high risk?\n\n13 related safety events have been recorded. Multiple reports involve the exact same equipment. SIF Pathway detected (Loss of Control) \u2014 this indicates conditions that could lead to serious injury or fatality. The trajectory is ESCALATING \u2014 the pattern is worsening over time. These combined signals caused the precursor score to rise to 82. Immediate intervention required.",
+      "interventions": [
+        "Inspect SEAL, PUMP_104 immediately.",
+        "Restrict access to Pump_House_PH01, Unit_A_Processing.",
+        "Verify floor contamination and clean up.",
+        "Close any previous unresolved corrective actions."
+      ],
+      "is_precursor": true,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      },
+      "response": {
+        "status": "completed",
+        "note": "Corrective action completed",
+        "timestamp": "2026-09-07T01:54:30.808017"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-040",
+        "date": "2024-03-01 01:00:00",
+        "text": "Tower 3 scaffold plank wobbly at 8m.",
+        "location": "Scaffold_Tower_T3",
+        "action_status": "Open"
+      },
+      "report_class": "Fall/Slip",
+      "classification": {
+        "class": "Fall/Slip",
+        "confidence": 87.7,
+        "per_class": {
+          "Fall/Slip": 87.7,
+          "Chemical/Gas Release": 11.7,
+          "Electrical": 0.3,
+          "Thermal/Burn": 0.3,
+          "Cut/Abrasion": 0.0,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Chemical/Gas Release",
+        "second_choice_confidence": 11.7
+      },
+      "extracted_entities": {
+        "equipment": [
+          "SCAFFOLD"
+        ],
+        "hazards": [],
+        "locations": [
+          "Scaffold_Tower_T3"
+        ],
+        "severity": 2,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 8.0,
+            "unit": "m",
+            "type": "distance",
+            "raw": "8m"
+          },
+          {
+            "value": 3.0,
+            "unit": "scaffold",
+            "type": "generic",
+            "raw": "3 scaffold"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 40,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "3 related event(s)",
+          "Same equipment recurrence",
+          "Location recurrence"
+        ],
+        "sif_category": "None",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5
+        },
+        "quantities_detected": [
+          {
+            "value": 8.0,
+            "unit": "m",
+            "type": "distance",
+            "raw": "8m"
+          },
+          {
+            "value": 3.0,
+            "unit": "scaffold",
+            "type": "generic",
+            "raw": "3 scaffold"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for SCAFFOLD. We detected 3 related events recently. Top contributors: Equipment Recurrence (+10), Semantic Similarity (+5). The precursor score is 40. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Log report for routine review."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
+    },
+    {
+      "report": {
+        "id": "RPT-REAL-041",
+        "date": "2024-03-01 14:00:00",
+        "text": "Pump P-104 minor seepage. Oil stain 10cm. Cleaned.",
+        "location": "Unit_A_Processing",
+        "action_status": "Closed"
+      },
+      "report_class": "Chemical/Gas Release",
+      "classification": {
+        "class": "Chemical/Gas Release",
+        "confidence": 90.0,
+        "per_class": {
+          "Chemical/Gas Release": 90.0,
+          "Fall/Slip": 7.0,
+          "Cut/Abrasion": 1.3,
+          "Thermal/Burn": 1.3,
+          "Electrical": 0.3,
+          "Manual/Mechanical": 0.0,
+          "Mechanical/Crush": 0.0
+        },
+        "is_novel": false,
+        "second_choice": "Fall/Slip",
+        "second_choice_confidence": 7.0
+      },
+      "extracted_entities": {
+        "equipment": [
+          "PUMP_104"
+        ],
+        "hazards": [
+          "OIL_LEAK",
+          "STRAIN"
+        ],
+        "locations": [
+          "Unit_A_Processing"
+        ],
+        "severity": 1,
+        "urgency_score": 0,
+        "quantities": [
+          {
+            "value": 10.0,
+            "unit": "10c",
+            "type": "temperature_c",
+            "raw": "10c"
+          },
+          {
+            "value": 104.0,
+            "unit": "min",
+            "type": "time",
+            "raw": "104 min"
+          },
+          {
+            "value": 104.0,
+            "unit": "minor",
+            "type": "generic",
+            "raw": "104 minor"
+          }
+        ],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        }
+      },
+      "risk_data": {
+        "score": 55,
+        "trajectory": "STABLE",
+        "risk_level": "WARNING",
+        "evidence": [
+          "11 related event(s)",
+          "3 unresolved corrective action(s)",
+          "Same equipment recurrence",
+          "Location recurrence",
+          "SIF Pathway detected (Loss of Control)"
+        ],
+        "sif_category": "Loss of Control",
+        "deltas": {
+          "Frequency": 0,
+          "Recency": 0,
+          "Semantic Similarity": 5,
+          "Unresolved Actions": 15,
+          "Equipment Recurrence": 10,
+          "Location Recurrence": 5,
+          "SIF Pathway": 10
+        },
+        "quantities_detected": [
+          {
+            "value": 10.0,
+            "unit": "10c",
+            "type": "temperature_c",
+            "raw": "10c"
+          },
+          {
+            "value": 104.0,
+            "unit": "min",
+            "type": "time",
+            "raw": "104 min"
+          },
+          {
+            "value": 104.0,
+            "unit": "minor",
+            "type": "generic",
+            "raw": "104 minor"
+          }
+        ],
+        "dangerous_quantities": [],
+        "shift_info": {
+          "is_night_shift": false,
+          "is_shift_change": false,
+          "hour": null
+        },
+        "thresholds": {
+          "precursor_critical": 70,
+          "precursor_warning": 40,
+          "night_shift_bonus": 8,
+          "shift_change_bonus": 5,
+          "cross_equipment_bonus": 12,
+          "quantity_threshold": 5,
+          "max_score": 100,
+          "time_decay_halflife_days": 14
+        }
+      },
+      "llm_explanation": "Risk is elevating for PUMP_104. We detected 11 related events recently. Top contributors: Unresolved Actions (+15), Equipment Recurrence (+10). The precursor score is 55. Monitor closely and consider preventive action.",
+      "interventions": [
+        "Schedule maintenance check within 48 hours.",
+        "Monitor area for further hazards."
+      ],
+      "is_precursor": false,
+      "language": {
+        "detected_language": "english",
+        "is_multilingual": false,
+        "script": "latin"
+      }
     }
   ]
 }
