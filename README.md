@@ -1,5 +1,5 @@
 # PetroSentinel AI (formerly Safeguard AI)
-### Smart India Hackathon (SIH 26165) — Oil India Limited
+### Smart India Hackathon (SIH 26165) ï¿½ Oil India Limited
 
 An enterprise-grade AI platform that detects escalating safety incident patterns across Oil India's Duliajan facility in Assam. Using NLP, a Temporal Knowledge Graph, and multi-factor risk scoring, it connects isolated hazard reports across time, equipment, and locations to predict Serious Injuries and Fatalities (SIF) before they happen.
 
@@ -22,7 +22,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ### 2. Backend (Core Engine)
 * **Python & FastAPI**: High-performance, asynchronous web framework perfectly suited for serving Machine Learning models and handling real-time API requests.
-* **spaCy & Scikit-Learn**: Used for Named Entity Recognition (230 domain terms) and Logistic Regression classification (97.4% accuracy). Chosen because they are blazingly fast and run locally, avoiding the high latency of sending every raw report to a cloud LLM.
+* **spaCy & Scikit-Learn**: Used for Named Entity Recognition (230 domain terms) and Random Forest classification (97.4% accuracy). Chosen because they are blazingly fast and run locally, avoiding the high latency of sending every raw report to a cloud LLM.
 * **ReportLab**: Python's most robust PDF generation library. Used to programmatically construct strict, un-styled, enterprise-compliant PDF documents.
 
 ### 3. Artificial Intelligence (GenAI & Explainability)
@@ -41,7 +41,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 | Feature | Description |
 | :--- | :--- |
 | **NLP Entity Extraction** | 230 Oil India domain terms - equipment, hazards, locations, Hindi-mixed reports |
-| **ML Classification** | TF-IDF + Logistic Regression - 97.4% accuracy on unseen test data |
+| **ML Classification** | TF-IDF + Random Forest - 97.4% accuracy on unseen test data |
 | **Temporal Knowledge Graph** | NetworkX graph linking incidents, equipment, locations over time |
 | **14-Factor Risk Engine** | Frequency, recency, severity trend, SIF pathway, cross-equipment correlation, time decay |
 | **9 AI Engine Modules** | Predictions, Anomalies, GNN, Fatigue, RAG, Explainability, Alerts, ML Metrics, vs Manual |
@@ -177,7 +177,7 @@ docker run -p 8000:8000 --env-file .env safeguard-ai
 Sih-oil7/
 +-- main.py                   # FastAPI backend (all endpoints)
 +-- nlp_engine.py             # spaCy NER + SentenceTransformers
-+-- classification_engine.py  # TF-IDF + Logistic Regression
++-- classification_engine.py  # TF-IDF + Random Forest
 +-- risk_engine.py            # 14-factor risk scoring with time decay
 +-- graph_engine.py           # NetworkX temporal knowledge graph
 +-- llm_engine.py             # Google Gemini API with template fallback
@@ -190,12 +190,12 @@ Sih-oil7/
 +-- docker-compose.yml        # Full stack orchestration
 +-- .env                      # Environment variables
 +-- frontend/
-¦   +-- src/
-¦   ¦   +-- App.jsx           # React dashboard main logic
-¦   ¦   +-- AIEnginesTab.jsx  # AI engine views
-¦   ¦   +-- index.css         # Official UI styling
-¦   +-- package.json          # Frontend dependencies
-¦   +-- vite.config.js        # Vite configuration
+ï¿½   +-- src/
+ï¿½   ï¿½   +-- App.jsx           # React dashboard main logic
+ï¿½   ï¿½   +-- AIEnginesTab.jsx  # AI engine views
+ï¿½   ï¿½   +-- index.css         # Official UI styling
+ï¿½   +-- package.json          # Frontend dependencies
+ï¿½   +-- vite.config.js        # Vite configuration
 +-- sif-auth/                 # Spring Boot auth service (Java)
     +-- src/main/java/        # JWT, RBAC, Audit
 ```
@@ -223,7 +223,7 @@ Sih-oil7/
 
 ---
 
-## Chatbot — What to Ask
+## Chatbot ï¿½ What to Ask
 The Gemini-powered chatbot answers questions about loaded safety data:
 * "Which location is most hazardous?"
 * "What are the danger zones?"
@@ -250,7 +250,7 @@ The system ships with 190 industrial safety reports covering Oil India's Duliaja
 Five distinct AI layers:
 1. **spaCy NER** - Pre-trained transformer extracts entities from free text (230 domain terms).
 2. **Sentence Transformers** - Converts reports to 384-dim vectors for semantic similarity.
-3. **Scikit-Learn Classifier** - TF-IDF + Logistic Regression trained on 190 reports.
+3. **Scikit-Learn Classifier** - TF-IDF + Random Forest trained on 190 reports.
 4. **14-Factor Risk Engine** - Composite scoring based on safety science research, time decay, and cross-equipment correlation.
 5. **Google Gemini** - Generates natural language explanations, translations, and chatbot responses.
 
@@ -288,5 +288,5 @@ Five distinct AI layers:
 ---
 
 ## License
-Built for **Smart India Hackathon 2026 — Oil India Limited**.
+Built for **Smart India Hackathon 2026 ï¿½ Oil India Limited**.
 Designed for safety. Engineered for impact.
