@@ -1,11 +1,11 @@
-# ?? PetroSentinel AI (formerly Safeguard AI)
+# PetroSentinel AI (formerly Safeguard AI)
 ### Smart India Hackathon (SIH 26165) — Oil India Limited
 
 An enterprise-grade AI platform that detects escalating safety incident patterns across Oil India's Duliajan facility in Assam. Using NLP, a Temporal Knowledge Graph, and multi-factor risk scoring, it connects isolated hazard reports across time, equipment, and locations to predict Serious Injuries and Fatalities (SIF) before they happen.
 
 ---
 
-## ?? What's New (Latest Updates)
+## What's New (Latest Updates)
 * **Official Government UI**: Transitioned to a strict, formal Indian Government Deep Navy Blue (#003366) theme with 100% opaque white text globally, replacing "AI-made" gradients with a highly professional aesthetic.
 * **Formal PDF Reporting (Compliance-Ready)**: The export engine now generates strict, official PDFs using Times-Roman font in 100% black ink, stripping all UI colors to match official filing requirements.
 * **Collapsible Top Navbar**: Replaced the sidebar with a sleek, collapsible top navigation bar using Google Material Icons to maximize dashboard screen real estate.
@@ -13,7 +13,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ---
 
-## ??? Tech Stack & Architecture Justification
+## Tech Stack & Architecture Justification
 
 ### 1. Frontend (User Interface)
 * **React.js & Vite**: Chosen for lightning-fast hot-module replacement during development and component-based architecture for managing complex, real-time dashboard states.
@@ -27,7 +27,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ### 3. Artificial Intelligence (GenAI & Explainability)
 * **Google Gemini (2.5/3.6 Flash)**: Chosen for its massive context window and speed. Used for dynamic "Why Now?" explanations, natural language Chatbot interactions, and Hinglish-to-English translations.
-* **SHAP/LIME logic**: Implemented to provide transparent, explainable AI (XAI) feature contribution charts so human officers know exactly *why* a risk score was assigned.
+* **SHAP/LIME logic**: Implemented to provide transparent, explainable AI (XAI) feature contribution charts so human officers know exactly why a risk score was assigned.
 
 ### 4. Persistence & Security
 * **SQLite / JSON**: Used for rapid prototyping, zero-config local persistence, and offline fallback.
@@ -36,7 +36,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ---
 
-## ?? Key Features
+## Key Features
 
 | Feature | Description |
 | :--- | :--- |
@@ -57,7 +57,7 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ---
 
-## ?? ML Performance
+## ML Performance
 
 | Metric | Value |
 | :--- | :--- |
@@ -78,67 +78,33 @@ An enterprise-grade AI platform that detects escalating safety incident patterns
 
 ---
 
-## ??? Architecture
+## Architecture
 
-`	ext
-Report Text (typed, uploaded, or from dataset)
-¦
-?
-+-----------------------------------------------------+
-¦ 1. NLP Engine (spaCy + SentenceTransformers)        ¦
-¦ - Entity extraction (230 domain terms)              ¦
-¦ - Semantic embeddings (all-MiniLM-L6-v2)            ¦
-¦ - Hindi/English code-switch handling                ¦
-+-----------------------------------------------------+
-¦
-?
-+-----------------------------------------------------+
-¦ 2. ML Classifier (TF-IDF + Logistic Regression)     ¦
-¦ - 7-class incident categorization                   ¦
-¦ - 97.4% accuracy on held-out test data              ¦
-+-----------------------------------------------------+
-¦
-?
-+-----------------------------------------------------+
-¦ 3. Temporal Knowledge Graph (NetworkX)              ¦
-¦ - Links incidents ? equipment ? locations           ¦
-¦ - Time-aware relationships                          ¦
-+-----------------------------------------------------+
-¦
-?
-+-----------------------------------------------------+
-¦ 4. 14-Factor Risk Engine                            ¦
-¦ - Frequency, Recency, Severity Trend, SIF Pathway   ¦
-¦ ? Risk Score: 0-100, trajectory: ESCALATING/STABLE  ¦
-+-----------------------------------------------------+
-¦
-?
-+-----------------------------------------------------+
-¦ 5. AI Explanation (Google Gemini)                   ¦
-¦ - "Why Now?" natural language briefing              ¦
-¦ - Falls back to template if API unavailable         ¦
-+-----------------------------------------------------+
-¦
-?
-+-----------------------------------------------------+
-¦ 6. Frontend Dashboard (React + Vite)                ¦
-¦ - Official Navy Theme, Collapsible Navbar           ¦
-¦ - Analytics: Charts, heatmap, equipment stats       ¦
-¦ - Event Graph: Cytoscape.js knowledge graph         ¦
-+-----------------------------------------------------+
+`mermaid
+graph TD
+    A[Report Text] -->|Ingested| B(1. NLP Engine)
+    B -->|Entity extraction, Embeddings| C(2. ML Classifier)
+    C -->|7-class categorization| D(3. Temporal Knowledge Graph)
+    D -->|NetworkX linking| E(4. 14-Factor Risk Engine)
+    E -->|Score 0-100, Trajectory| F(5. AI Explanation)
+    F -->|Google Gemini 'Why Now?'| G(6. Frontend Dashboard)
+    
+    classDef engine fill:#003366,stroke:#ffffff,stroke-width:2px,color:#ffffff;
+    class B,C,D,E,F,G engine;
 `
 
 ---
 
-## ?? How to Run Locally (Step-by-Step)
+## How to Run Locally (Step-by-Step)
 
 ### What You Need First
-* **Python (3.9+)**: python --version (Ensure it is added to PATH on Windows)
-* **Node.js (18+)**: 
+* **Python (3.9+)**: Run python --version (Ensure it is added to PATH on Windows)
+* **Node.js (18+)**: Run 
 ode --version
-* **Git**: git --version
+* **Git**: Run git --version
 
 ### Step 1 - Clone the Project
+Open a terminal (Command Prompt, PowerShell, or Git Bash) and run:
 `ash
 git clone https://github.com/peeyush521/Sih-oil7.git
 cd Sih-oil7
@@ -155,9 +121,15 @@ python -m spacy download en_core_web_sm
 `
 
 ### Step 4 - Set the Gemini API Key (Optional but Recommended)
-The system works WITHOUT an API key using template-based fallback explanations, but for the chatbot and deep AI reasoning:
-* **Windows PowerShell**: $env:GEMINI_API_KEY="your_api_key_here"
-* **Mac/Linux**: export GEMINI_API_KEY=your_api_key_here
+The system works WITHOUT an API key using template-based fallback explanations. For the chatbot and deep AI reasoning, set your API key:
+* **Windows PowerShell**:
+  `powershell
+  ="your_api_key_here"
+  `
+* **Mac/Linux**:
+  `ash
+  export GEMINI_API_KEY=your_api_key_here
+  `
 
 ### Step 5 - Build the Frontend
 `ash
@@ -171,24 +143,24 @@ cd ..
 `ash
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 `
-Wait until you see INFO: Uvicorn running on http://127.0.0.1:8000. Keep this terminal open!
+Wait until you see INFO: Uvicorn running on http://127.0.0.1:8000. Keep this terminal window open!
 
 ### Step 7 - Open in Your Browser
 Navigate to [http://127.0.0.1:8000](http://127.0.0.1:8000/)
 
 ---
 
-## ??? Chatbot — What to Ask
+## Chatbot — What to Ask
 The Gemini-powered chatbot answers questions about loaded safety data:
-* *"Which location is most hazardous?"*
-* *"What are the danger zones?"*
-* *"What should I do next?"*
-* *"Which equipment is most dangerous?"*
-* *"Is the risk increasing?"*
+* "Which location is most hazardous?"
+* "What are the danger zones?"
+* "What should I do next?"
+* "Which equipment is most dangerous?"
+* "Is the risk increasing?"
 
 ---
 
-## ?? Troubleshooting
+## Troubleshooting
 
 | Issue | Fix |
 | :--- | :--- |
@@ -201,6 +173,6 @@ etstat -ano) |
 
 ---
 
-## ?? License
+## License
 Built for **Smart India Hackathon 2026 — Oil India Limited**.
-Designed for safety. Engineered for impact. ????
+Designed for safety. Engineered for impact.
